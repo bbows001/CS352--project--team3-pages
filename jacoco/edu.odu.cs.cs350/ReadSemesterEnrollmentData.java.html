@@ -135,19 +135,19 @@ public class ReadSemesterEnrollmentData {
         }
 
         /**
-         * Check to see if a snapshot is within the allowed date range
+         * Check to see if a snapshot is within the allowed date range.
          * 
          * @param snapshotDate date of the snapshot
          * @param startDate    enrollment start date
-         * @param cutOffDate   cutoff date
+         * @param cutoffDate   optional cutoff date, or null
          * @return true is the snapshot meets the date limits
          */
-        private boolean isSnapshotInRange(LocalDate snapshotdDate, LocalDate startDate,
+        private boolean isSnapshotInRange(LocalDate snapshotDate, LocalDate startDate,
                         LocalDate cutoffDate) {
-<span class="fc bfc" id="L147" title="All 4 branches covered.">                if (cutoffDate != null &amp;&amp; snapshotdDate.isAfter(cutoffDate)) {</span>
+<span class="fc bfc" id="L147" title="All 4 branches covered.">                if (cutoffDate != null &amp;&amp; snapshotDate.isAfter(cutoffDate)) {</span>
 <span class="fc" id="L148">                        return false;</span>
                 }
-<span class="fc bfc" id="L150" title="All 2 branches covered.">                return !snapshotdDate.isBefore(startDate);</span>
+<span class="fc bfc" id="L150" title="All 2 branches covered.">                return !snapshotDate.isBefore(startDate);</span>
         }
 
         /**
