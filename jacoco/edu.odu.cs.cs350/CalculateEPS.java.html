@@ -68,5 +68,10 @@ public class CalculateEPS {
 	public boolean isEnrollmentSame(Offering previousOffering, Offering currentOffering) {
 <span class="fc bfc" id="L69" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) == 0;</span>
 	}
+
+	public double calculateProjectedEnrollment(double currentEnrollment, double historicalEnrollment, double historicalFinalEnrollment) {
+		// TODO Auto-generated method stub
+<span class="fc" id="L74">		return (currentEnrollment / historicalEnrollment) * historicalFinalEnrollment;</span>
+	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
