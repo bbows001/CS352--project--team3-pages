@@ -144,8 +144,8 @@ public class ReadSemesterEnrollmentData {
          */
         private boolean isSnapshotInRange(LocalDate snapshotdDate, LocalDate startDate,
                         LocalDate cutoffDate) {
-<span class="pc bpc" id="L147" title="1 of 4 branches missed.">                if (cutoffDate != null &amp;&amp; snapshotdDate.isAfter(cutoffDate)) {</span>
-<span class="nc" id="L148">                        return false;</span>
+<span class="fc bfc" id="L147" title="All 4 branches covered.">                if (cutoffDate != null &amp;&amp; snapshotdDate.isAfter(cutoffDate)) {</span>
+<span class="fc" id="L148">                        return false;</span>
                 }
 <span class="fc bfc" id="L150" title="All 2 branches covered.">                return !snapshotdDate.isBefore(startDate);</span>
         }
@@ -175,37 +175,36 @@ public class ReadSemesterEnrollmentData {
                         throws IOException {
 <span class="fc" id="L176">                List&lt;List&lt;Section&gt;&gt; snapshots = new ArrayList&lt;&gt;();</span>
 <span class="fc" id="L177">                List&lt;Path&gt; files = locateEnrollmentSnapshots(semesterFolder);</span>
+
                 // Get the enrollment period's start and end dates
-<span class="fc" id="L179">                EnrollmentWindow window = readEnrollmentWindow(semesterFolder);</span>
-<span class="fc" id="L180">                LocalDate startDate = window.getStartDate();</span>
-<span class="fc" id="L181">                LocalDate endDate = window.getEndDate();</span>
-<span class="fc" id="L182">                boolean foundAfterEndDate = false;</span>
-<span class="fc bfc" id="L183" title="All 2 branches covered.">                for (Path file : files) {</span>
-<span class="fc" id="L184">                        String fileName = file.getFileName().toString();</span>
-<span class="fc" id="L185">                        String dateString = fileName.replace(&quot;.csv&quot;, &quot;&quot;);</span>
-<span class="fc" id="L186">                        LocalDate snapshotDate = LocalDate.parse(dateString);</span>
-                        // Ignore snapshots dated after the cutoff date
-<span class="fc bfc" id="L188" title="All 4 branches covered.">                        if (cutoffDate != null &amp;&amp; snapshotDate.isAfter(cutoffDate)) {</span>
-<span class="fc" id="L189">                                continue;</span>
-                        }
+<span class="fc" id="L180">                EnrollmentWindow window = readEnrollmentWindow(semesterFolder);</span>
+<span class="fc" id="L181">                LocalDate startDate = window.getStartDate();</span>
+<span class="fc" id="L182">                LocalDate endDate = window.getEndDate();</span>
+
+                // Read the enrollment snapshots in order of date
+<span class="fc bfc" id="L185" title="All 2 branches covered.">                for (Path file : locateEnrollmentSnapshots(semesterFolder)) {</span>
+<span class="fc" id="L186">                        String fileName = file.getFileName().toString();</span>
+<span class="fc" id="L187">                        String dateString = fileName.replace(&quot;.csv&quot;, &quot;&quot;);</span>
+<span class="fc" id="L188">                        LocalDate snapshotDate = LocalDate.parse(dateString);</span>
+
                         // Skip files dated outside the allowed range
-                       
-<span class="fc bfc" id="L193" title="All 2 branches covered.">                        if (!isSnapshotInRange(snapshotDate, startDate, cutoffDate)){</span>
-<span class="fc" id="L194">                                continue;</span>
-                        } 
+<span class="fc bfc" id="L191" title="All 2 branches covered.">                        if (!isSnapshotInRange(snapshotDate, startDate, cutoffDate)) {</span>
+<span class="fc" id="L192">                                continue;</span>
+                        }
                         // Include only the first snapshot after enrollment ends
-<span class="pc bpc" id="L197" title="1 of 4 branches missed.">                        if (snapshotDate.isAfter(endDate) &amp;&amp; foundAfterEndDate) {</span>
-<span class="nc" id="L198">                                continue;</span>
+
+<span class="fc" id="L196">                        snapshots.add(readEnrollmentSnapshot(file));</span>
+
+                        // Include only first snapshot after enrollment ends
+<span class="fc bfc" id="L199" title="All 2 branches covered.">                        if (snapshotDate.isAfter(endDate)) {</span>
+<span class="fc" id="L200">                                break;</span>
                         }
-<span class="fc bfc" id="L200" title="All 2 branches covered.">                        if (snapshotDate.isAfter(endDate)) {</span>
-<span class="fc" id="L201">                                foundAfterEndDate = true;</span>
-                        }
-<span class="fc" id="L203">                        snapshots.add(readEnrollmentSnapshot(file));</span>
-<span class="fc" id="L204">                }</span>
-<span class="fc bfc" id="L205" title="All 2 branches covered.">                if (snapshots.size() &lt; 2) {</span>
-<span class="fc" id="L206">                        throw new IOException(&quot;Insufficient snapshots in &quot; + semesterFolder.getFileName());</span>
+<span class="fc" id="L202">                }</span>
+                // Require at least two enrollment snapshots
+<span class="fc bfc" id="L204" title="All 2 branches covered.">                if (snapshots.size() &lt; 2) {</span>
+<span class="fc" id="L205">                        throw new IOException(&quot;Insufficient snapshots in &quot; + semesterFolder.getFileName());</span>
                 }
-<span class="fc" id="L208">                return snapshots;</span>
+<span class="fc" id="L207">                return snapshots;</span>
         }
 
         /**
@@ -217,9 +216,9 @@ public class ReadSemesterEnrollmentData {
          */
         public EnrollmentWindow readEnrollmentWindow(Path semesterFolder)
                         throws IOException {
-<span class="fc" id="L220">                List&lt;LocalDate&gt; dates = readDates(semesterFolder);</span>
+<span class="fc" id="L219">                List&lt;LocalDate&gt; dates = readDates(semesterFolder);</span>
 
-<span class="fc" id="L222">                return new EnrollmentWindow(dates.get(0), dates.get(1));</span>
+<span class="fc" id="L221">                return new EnrollmentWindow(dates.get(0), dates.get(1));</span>
         }
 
 }
