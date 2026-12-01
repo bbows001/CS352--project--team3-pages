@@ -122,33 +122,38 @@ public class OutputDetailedReport {
 <span class="fc bfc" id="L122" title="All 2 branches covered.">        for (List&lt;Section&gt; snapshot : snapshots) {</span>
 <span class="fc bfc" id="L123" title="All 2 branches covered.">            for (Section section : snapshot) {</span>
 
-<span class="fc" id="L125">                String courseName = section.getCourseName();</span>
-
-                // Skip courses already added to the report
-<span class="fc bfc" id="L128" title="All 2 branches covered.">                if (previouslyAddedCourses.contains(courseName)) {</span>
-<span class="fc" id="L129">                    continue;</span>
+                // exclude linked recitations and labs
+<span class="fc bfc" id="L126" title="All 4 branches covered.">                if (section.hasLink() &amp;&amp; !section.isLecture()) {</span>
+<span class="fc" id="L127">                    continue;</span>
                 }
 
-<span class="fc" id="L132">                previouslyAddedCourses.add(courseName);</span>
+<span class="fc" id="L130">                String courseName = section.getCourseName();</span>
 
-<span class="fc" id="L134">                List&lt;Integer&gt; enrollments = new ArrayList&lt;&gt;();</span>
+                // Skip courses already added to the report
+<span class="fc bfc" id="L133" title="All 2 branches covered.">                if (previouslyAddedCourses.contains(courseName)) {</span>
+<span class="fc" id="L134">                    continue;</span>
+                }
+
+<span class="fc" id="L137">                previouslyAddedCourses.add(courseName);</span>
+
+<span class="fc" id="L139">                List&lt;Integer&gt; enrollments = new ArrayList&lt;&gt;();</span>
 
                 // Calc enrollment for this course at each date
-<span class="fc bfc" id="L137" title="All 2 branches covered.">                for (List&lt;Section&gt; currentSnapshot : snapshots) {</span>
-<span class="fc" id="L138">                    int enrollment = 0;</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">                for (List&lt;Section&gt; currentSnapshot : snapshots) {</span>
+<span class="fc" id="L143">                    int enrollment = 0;</span>
 
-<span class="fc bfc" id="L140" title="All 2 branches covered.">                    for (Section current : currentSnapshot) {</span>
-<span class="fc bfc" id="L141" title="All 2 branches covered.">                        if (current.getCourseName().equals(courseName)) {</span>
-<span class="fc" id="L142">                            enrollment += current.getCurrentEnrollment();</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">                    for (Section current : currentSnapshot) {</span>
+<span class="fc bfc" id="L146" title="All 6 branches covered.">                        if (current.getCourseName().equals(courseName) &amp;&amp; (!current.hasLink() || current.isLecture())) {</span>
+<span class="fc" id="L147">                            enrollment += current.getCurrentEnrollment();</span>
                         }
-<span class="fc" id="L144">                    }</span>
-<span class="fc" id="L145">                    enrollments.add(enrollment);</span>
-<span class="fc" id="L146">                }</span>
+<span class="fc" id="L149">                    }</span>
+<span class="fc" id="L150">                    enrollments.add(enrollment);</span>
+<span class="fc" id="L151">                }</span>
 
                 // Add the course and course enrollment history to Excel
-<span class="fc" id="L149">                addCourseEnrollment(workbook, courseName, enrollments);</span>
-<span class="fc" id="L150">            }</span>
-<span class="fc" id="L151">        }</span>
-<span class="fc" id="L152">    }</span>
+<span class="fc" id="L154">                addCourseEnrollment(workbook, courseName, enrollments);</span>
+<span class="fc" id="L155">            }</span>
+<span class="fc" id="L156">        }</span>
+<span class="fc" id="L157">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
