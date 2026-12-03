@@ -68,10 +68,18 @@ public class CalculateEPS {
 	public boolean isEnrollmentSame(Offering previousOffering, Offering currentOffering) {
 <span class="fc bfc" id="L69" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) == 0;</span>
 	}
+	/**
+	 * Calculates projected final enrollment based on current and historical enrollment.
+	 *
+	 * @param currentEnrollment the current semester enrollment
+	 * @param historicalEnrollment the historical enrollment at the corresponding point 
+	 * @param historicalFinalEnrollment the final historical enrollment for the semester
+	 * @return projected final enrollment 
+	 */
 
 	public double calculateProjectedEnrollment(double currentEnrollment, double historicalEnrollment, double historicalFinalEnrollment) {
 		// TODO Auto-generated method stub
-<span class="fc" id="L74">		return (currentEnrollment / historicalEnrollment) * historicalFinalEnrollment;</span>
+<span class="fc" id="L82">		return (currentEnrollment / historicalEnrollment) * historicalFinalEnrollment;</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

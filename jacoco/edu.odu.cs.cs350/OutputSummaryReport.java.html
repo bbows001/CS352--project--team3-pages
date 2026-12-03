@@ -36,6 +36,15 @@ public class OutputSummaryReport {
 <span class="fc" id="L36">        }</span>
 
         /**
+         * Formats the header row for the course summary.
+         *
+         * @return the formatted header row
+         */
+        public String formatCourseHeader() {
+<span class="fc" id="L44">                return String.format(&quot;%-11s%8s%12s%12s&quot;, &quot;Course&quot;, &quot;Current&quot;, &quot;Projected&quot;, &quot;Capacity&quot;);</span>
+        }
+
+        /**
          * Builds one row of the summary report for a course. The row starts with &quot;*&quot;
          * if the projected enrollment is more than the capacity, or a blank space
          * otherwise.
@@ -47,11 +56,11 @@ public class OutputSummaryReport {
          * @return the formatted report row
          */
         public String formatCourseRow(String courseName, int enrollment, int projected, int totalCapacity) {
-<span class="fc" id="L50">                String prefix = &quot; &quot;;</span>
-<span class="fc bfc" id="L51" title="All 2 branches covered.">                if (projected &gt; totalCapacity) {</span>
-<span class="fc" id="L52">                        prefix = &quot;*&quot;;</span>
+<span class="fc" id="L59">                String prefix = &quot; &quot;;</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">                if (projected &gt; totalCapacity) {</span>
+<span class="fc" id="L61">                        prefix = &quot;*&quot;;</span>
                 }
-<span class="fc" id="L54">                return prefix + courseName + &quot;\t&quot; + enrollment + &quot;\t&quot; + projected + &quot;\t&quot; + totalCapacity;</span>
+<span class="fc" id="L63">                return String.format(&quot;%s%-10s%8d%12d%12d&quot;, prefix, courseName, enrollment, projected, totalCapacity);</span>
         }
 
         /**
@@ -66,16 +75,16 @@ public class OutputSummaryReport {
                         int projected, int totalCapacity) {
 
                 // Print the column Headings
-<span class="fc" id="L69">                System.out.println(&quot;Course\tCurrent\tProjected\tCapacity&quot;);</span>
+<span class="fc" id="L78">                System.out.println(formatCourseHeader());</span>
 
                 // Print the formatted course information
-<span class="fc" id="L72">                System.out.println(</span>
-<span class="fc" id="L73">                                formatCourseRow(</span>
+<span class="fc" id="L81">                System.out.println(</span>
+<span class="fc" id="L82">                                formatCourseRow(</span>
                                                 courseName,
                                                 enrollment,
                                                 projected,
                                                 totalCapacity));
-<span class="fc" id="L78">        }</span>
+<span class="fc" id="L87">        }</span>
 
         /**
          * Displays the enrollment summary for a single section.
@@ -87,19 +96,19 @@ public class OutputSummaryReport {
          */
         public void displaySectionSummary(Section section) {
 
-<span class="fc" id="L90">                String courseName = section.getCourseName();</span>
-<span class="fc" id="L91">                int enrollment = section.getCurrentEnrollment();</span>
-<span class="fc" id="L92">                int totalCapacity = section.getCapacity();</span>
+<span class="fc" id="L99">                String courseName = section.getCourseName();</span>
+<span class="fc" id="L100">                int enrollment = section.getCurrentEnrollment();</span>
+<span class="fc" id="L101">                int totalCapacity = section.getCapacity();</span>
 
                 // Temporary projection for Sprint 1 TODO
-<span class="fc" id="L95">                int projected = enrollment;</span>
+<span class="fc" id="L104">                int projected = enrollment;</span>
                 // Provide values to the display method
-<span class="fc" id="L97">                displayCourseSummary(</span>
+<span class="fc" id="L106">                displayCourseSummary(</span>
                                 courseName,
                                 enrollment,
                                 projected,
                                 totalCapacity);
-<span class="fc" id="L102">        }</span>
+<span class="fc" id="L111">        }</span>
 
         /**
          * Displays a summary of courses by combining sections belonging
@@ -110,49 +119,49 @@ public class OutputSummaryReport {
         public void displayMultipleCourses(List&lt;Section&gt; sections) {
 
                 // Group sections by course name
-<span class="fc" id="L113">                Map&lt;String, Offering&gt; courses = new TreeMap&lt;&gt;();</span>
+<span class="fc" id="L122">                Map&lt;String, Offering&gt; courses = new TreeMap&lt;&gt;();</span>
 
-<span class="fc bfc" id="L115" title="All 2 branches covered.">                for (Section section : sections) {</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">                for (Section section : sections) {</span>
                         // Include lectures and standalone sections.
                         // Exclude linked recitations and labs.
-<span class="fc bfc" id="L118" title="All 4 branches covered.">                        if (section.hasLink() &amp;&amp; !section.isLecture()) {</span>
-<span class="fc" id="L119">                                continue;</span>
+<span class="fc bfc" id="L127" title="All 4 branches covered.">                        if (section.hasLink() &amp;&amp; !section.isLecture()) {</span>
+<span class="fc" id="L128">                                continue;</span>
                         }
 
-<span class="fc" id="L122">                        String courseName = section.getCourseName();</span>
+<span class="fc" id="L131">                        String courseName = section.getCourseName();</span>
 
                         // Create an Offering if this course is not in the map
-<span class="fc bfc" id="L125" title="All 2 branches covered.">                        if (!courses.containsKey(courseName)) {</span>
-<span class="fc" id="L126">                                courses.put(courseName, new Offering());</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">                        if (!courses.containsKey(courseName)) {</span>
+<span class="fc" id="L135">                                courses.put(courseName, new Offering());</span>
                         }
 
                         // Add the eligible section
-<span class="fc" id="L130">                        courses.get(courseName).addSection(section);</span>
-<span class="fc" id="L131">                }</span>
+<span class="fc" id="L139">                        courses.get(courseName).addSection(section);</span>
+<span class="fc" id="L140">                }</span>
 
                 // Print the headings once
-<span class="fc" id="L134">                System.out.println(&quot;Course\tCurrent\tProjected\tCapacity&quot;);</span>
+<span class="fc" id="L143">                System.out.println(formatCourseHeader());</span>
 
                 // Display one summary row per course
-<span class="fc bfc" id="L137" title="All 2 branches covered.">                for (Map.Entry&lt;String, Offering&gt; entry : courses.entrySet()) {</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">                for (Map.Entry&lt;String, Offering&gt; entry : courses.entrySet()) {</span>
 
-<span class="fc" id="L139">                        String courseName = entry.getKey();</span>
-<span class="fc" id="L140">                        Offering offering = entry.getValue();</span>
+<span class="fc" id="L148">                        String courseName = entry.getKey();</span>
+<span class="fc" id="L149">                        Offering offering = entry.getValue();</span>
 
-<span class="fc" id="L142">                        int enrollment = offering.getTotalEnrollment();</span>
-<span class="fc" id="L143">                        int totalCapacity = offering.getTotalCapacity();</span>
+<span class="fc" id="L151">                        int enrollment = offering.getTotalEnrollment();</span>
+<span class="fc" id="L152">                        int totalCapacity = offering.getTotalCapacity();</span>
 
                         // Temporary Sprint 1 projection
-<span class="fc" id="L146">                        int projected = enrollment;</span>
+<span class="fc" id="L155">                        int projected = enrollment;</span>
 
-<span class="fc" id="L148">                        System.out.println(</span>
-<span class="fc" id="L149">                                        formatCourseRow(</span>
+<span class="fc" id="L157">                        System.out.println(</span>
+<span class="fc" id="L158">                                        formatCourseRow(</span>
                                                         courseName,
                                                         enrollment,
                                                         projected,
                                                         totalCapacity));
-<span class="fc" id="L154">                }</span>
-<span class="fc" id="L155">        }</span>
+<span class="fc" id="L163">                }</span>
+<span class="fc" id="L164">        }</span>
 
         /**
          * Displays the enrollment summary from the last snapshot
@@ -165,17 +174,17 @@ public class OutputSummaryReport {
                         List&lt;List&lt;Section&gt;&gt; snapshots) {
 
                 // Handle the case where no snapshots were loaded
-<span class="pc bpc" id="L168" title="1 of 4 branches missed.">                if (snapshots == null || snapshots.isEmpty()) {</span>
-<span class="fc" id="L169">                        LOGGER.warning(&quot;No enrollment snapshots available.&quot;);</span>
-<span class="fc" id="L170">                        return;</span>
+<span class="pc bpc" id="L177" title="1 of 4 branches missed.">                if (snapshots == null || snapshots.isEmpty()) {</span>
+<span class="fc" id="L178">                        LOGGER.warning(&quot;No enrollment snapshots available.&quot;);</span>
+<span class="fc" id="L179">                        return;</span>
                 }
 
                 // Retrieve the last snapshot
-<span class="fc" id="L174">                List&lt;Section&gt; latestSnapshot = snapshots.get(snapshots.size() - 1);</span>
+<span class="fc" id="L183">                List&lt;Section&gt; latestSnapshot = snapshots.get(snapshots.size() - 1);</span>
 
                 // Display the retrieved snapshot course summary
-<span class="fc" id="L177">                displayMultipleCourses(latestSnapshot);</span>
-<span class="fc" id="L178">        }</span>
+<span class="fc" id="L186">                displayMultipleCourses(latestSnapshot);</span>
+<span class="fc" id="L187">        }</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
