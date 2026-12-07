@@ -125,8 +125,8 @@ public class OutputDetailedReport {
 <span class="fc bfc" id="L125" title="All 2 branches covered.">            for (Section section : snapshot) {</span>
 
                 // exclude linked recitations and labs
-<span class="fc bfc" id="L128" title="All 4 branches covered.">                if (section.hasLink() &amp;&amp; !section.isLecture()) {</span>
-<span class="fc" id="L129">                    continue;</span>
+<span class="pc bpc" id="L128" title="3 of 4 branches missed.">                if (section.hasLink() &amp;&amp; !section.isLecture()) {</span>
+<span class="nc" id="L129">                    continue;</span>
                 }
 
 <span class="fc" id="L132">                String courseName = section.getCourseName();</span>
@@ -145,7 +145,7 @@ public class OutputDetailedReport {
 <span class="fc" id="L145">                    int enrollment = 0;</span>
 
 <span class="fc bfc" id="L147" title="All 2 branches covered.">                    for (Section current : currentSnapshot) {</span>
-<span class="fc bfc" id="L148" title="All 6 branches covered.">                        if (current.getCourseName().equals(courseName) &amp;&amp; (!current.hasLink() || current.isLecture())) {</span>
+<span class="pc bpc" id="L148" title="3 of 6 branches missed.">                        if (current.getCourseName().equals(courseName) &amp;&amp; (!current.hasLink() || current.isLecture())) {</span>
 <span class="fc" id="L149">                            enrollment += current.getCurrentEnrollment();</span>
                         }
 <span class="fc" id="L151">                    }</span>

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CalculateEPS.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">CalculateEPS.java</span></div><h1>CalculateEPS.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 /**
  * 
  * Calculate the EPS for a semester based on enrollment data.
@@ -10,8 +15,8 @@ public class CalculateEPS {
 	 * Creates an enrollment projection calc.
 	 * 
 	 */
-<span class="fc" id="L13">	public CalculateEPS() {</span>
-<span class="fc" id="L14">	}</span>
+<span class="fc" id="L18">	public CalculateEPS() {</span>
+<span class="fc" id="L19">	}</span>
 
 	/**
 	 * Calculates the change in enrollment between two snapshots.
@@ -22,17 +27,17 @@ public class CalculateEPS {
 	 * @throws IllegalArgumentException if enrollment is negative
 	 */
 	public int calculateEnrollmentChanges(Offering previousOffering, Offering currentOffering) {
-<span class="fc" id="L25">		int previousEnrollment = previousOffering.getTotalEnrollment();</span>
-<span class="fc" id="L26">		int currentEnrollment = currentOffering.getTotalEnrollment();</span>
+<span class="fc" id="L30">		int previousEnrollment = previousOffering.getTotalEnrollment();</span>
+<span class="fc" id="L31">		int currentEnrollment = currentOffering.getTotalEnrollment();</span>
 
 		// If the total Enrollment of the previous Offering or the current Offering is
 		// negative
-<span class="fc bfc" id="L30" title="All 4 branches covered.">		if (previousEnrollment &lt; 0 || currentEnrollment &lt; 0) {</span>
-<span class="fc" id="L31">			throw new IllegalArgumentException(&quot;Enrollment in one or more Offering is negative.&quot;);</span>
+<span class="fc bfc" id="L35" title="All 4 branches covered.">		if (previousEnrollment &lt; 0 || currentEnrollment &lt; 0) {</span>
+<span class="fc" id="L36">			throw new IllegalArgumentException(&quot;Enrollment in one or more Offering is negative.&quot;);</span>
 		}
 
 		// returns the delta (-) if it lowered (+) if it grew
-<span class="fc" id="L35">		return currentEnrollment - previousEnrollment;</span>
+<span class="fc" id="L40">		return currentEnrollment - previousEnrollment;</span>
 	}
 
 	/**
@@ -43,7 +48,7 @@ public class CalculateEPS {
 	 * @return true if enrollment has increased, false if it decreased
 	 */
 	public boolean hasEnrollmentIncreased(Offering previousOffering, Offering currentOffering) {
-<span class="fc bfc" id="L46" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) &gt; 0;</span>
+<span class="fc bfc" id="L51" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) &gt; 0;</span>
 	}
 
 	/**
@@ -54,7 +59,7 @@ public class CalculateEPS {
 	 * @return true if enrollment has decreased, false if it increased
 	 */
 	public boolean hasEnrollmentDecreased(Offering previousOffering, Offering currentOffering) {
-<span class="fc bfc" id="L57" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) &lt; 0;</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) &lt; 0;</span>
 	}
 
 	/**
@@ -66,8 +71,85 @@ public class CalculateEPS {
 	 */
 
 	public boolean isEnrollmentSame(Offering previousOffering, Offering currentOffering) {
-<span class="fc bfc" id="L69" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) == 0;</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) == 0;</span>
 	}
+
+	/**
+	 * Linearly interpolates h(dTarget) from sorted (d, h) pairs.
+	 *
+	 * @param hSnaps  list of double[]{d, h}, sorted by d ascending
+	 * @param dTarget the mapped date to interpolate at
+	 * @return h(dTarget)
+	 * @throws IllegalStateException if there aren't at least 2 historical snapshots
+	 */
+	public double interpolateH(List&lt;double[]&gt; hSnaps, double dTarget) {
+<span class="fc bfc" id="L86" title="All 2 branches covered.">		if (hSnaps.size() &lt; 2) {</span>
+<span class="fc" id="L87">		    throw new IllegalStateException(&quot;Need at least 2 historical snapshots for interpolation.&quot;);</span>
+		}
+
+<span class="fc bfc" id="L90" title="All 2 branches covered.">	    for (double[] snap : hSnaps) {</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">	        if (snap[0] == dTarget) {</span>
+<span class="fc" id="L92">				return snap[1];</span>
+			}
+<span class="fc" id="L94">	    }</span>
+
+<span class="fc bfc" id="L96" title="All 2 branches covered.">	    for (int i = 0; i &lt; hSnaps.size() - 1; i++) {</span>
+<span class="fc" id="L97">	        double dA = (hSnaps.get(i))[0];</span>
+<span class="fc" id="L98">			double hA = (hSnaps.get(i))[1];</span>
+<span class="fc" id="L99">	        double dB = (hSnaps.get(i + 1))[0];</span>
+<span class="fc" id="L100">			double hB = (hSnaps.get(i + 1))[1];</span>
+<span class="fc bfc" id="L101" title="All 4 branches covered.">	        if (dA &lt;= dTarget &amp;&amp; dTarget &lt;= dB) {</span>
+<span class="fc" id="L102">	            return hA + ((dTarget - dA) / (dB - dA)) * (hB - hA);</span>
+	        }
+	    }
+
+	    // Fallback: extrapolate from nearest endpoint
+	    double dA, hA, dB, hB;
+<span class="fc bfc" id="L108" title="All 2 branches covered.">	    if (dTarget &lt; (hSnaps.get(0))[0]) {</span>
+<span class="fc" id="L109">	        dA = (hSnaps.get(0))[0];</span>
+<span class="fc" id="L110">			hA = (hSnaps.get(0))[1];</span>
+<span class="fc" id="L111">	        dB = (hSnaps.get(1))[0];</span>
+<span class="fc" id="L112">			hB = (hSnaps.get(1))[1];</span>
+	    } else {
+<span class="fc" id="L114">	        dA = hSnaps.get(hSnaps.size() - 2)[0];</span>
+<span class="fc" id="L115">			hA = hSnaps.get(hSnaps.size() - 2)[1];</span>
+<span class="fc" id="L116">	        dB = hSnaps.get(hSnaps.size() - 1)[0];</span>
+<span class="fc" id="L117">			hB = hSnaps.get(hSnaps.size() - 1)[1];</span>
+	    }
+<span class="fc" id="L119">	    return hA + ((dTarget - dA) / (dB - dA)) * (hB - hA);</span>
+	}
+
+	/**
+	 * Projects final enrollment for a course section.
+	 *
+	 * @param currentEnrollment    enrollment at the latest current-semester snapshot
+	 * @param currentSnapshotDate  date of that snapshot
+	 * @param historicalDates      dates of historical snapshots
+	 * @param historicalEnrollments corresponding enrollment values
+	 * @param historicalFinal      enrollment at the historical add deadline
+	 * @param window 			   Enrollment window
+	 * @return projected enrollment at the add deadline
+	 */
+	public double projectEnrollment(double currentEnrollment,
+	                                LocalDate currentSnapshotDate,
+	                                List&lt;LocalDate&gt; historicalDates,
+	                                List&lt;Double&gt; historicalEnrollments,
+	                                double historicalFinal,
+	                                EnrollmentWindow window) {
+
+<span class="fc" id="L140">	    double dPrime = window.getElapsedEnrollmentPercent(currentSnapshotDate) / 100.0;</span>
+
+<span class="fc" id="L142">	    List&lt;double[]&gt; hMapped = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">	    for (int i = 0; i &lt; historicalDates.size(); i++) {</span>
+<span class="fc" id="L144">	        double d = window.getElapsedEnrollmentPercent(historicalDates.get(i)) / 100.0;</span>
+<span class="fc" id="L145">	        hMapped.add(new double[]{d, historicalEnrollments.get(i)});</span>
+	    }
+<span class="fc" id="L147">	    hMapped.sort(Comparator.comparingDouble(a -&gt; a[0]));</span>
+
+<span class="fc" id="L149">	    double hDPrime = interpolateH(hMapped, dPrime);</span>
+<span class="fc" id="L150">	    return calculateProjectedEnrollment(currentEnrollment, hDPrime, historicalFinal);</span>
+	}
+
 	/**
 	 * Calculates projected final enrollment based on current and historical enrollment.
 	 *
@@ -75,11 +157,16 @@ public class CalculateEPS {
 	 * @param historicalEnrollment the historical enrollment at the corresponding point 
 	 * @param historicalFinalEnrollment the final historical enrollment for the semester
 	 * @return projected final enrollment 
+	 * @throws IllegalArgumentException if historical enrollment equals zero
 	 */
 
 	public double calculateProjectedEnrollment(double currentEnrollment, double historicalEnrollment, double historicalFinalEnrollment) {
-		// TODO Auto-generated method stub
-<span class="fc" id="L82">		return (currentEnrollment / historicalEnrollment) * historicalFinalEnrollment;</span>
+		// Avoid division by zero
+<span class="fc bfc" id="L165" title="All 2 branches covered.">		if (historicalEnrollment == 0) {</span>
+<span class="fc" id="L166">        	throw new IllegalArgumentException(</span>
+        	    &quot;Historical enrollment at d' is zero; cannot compute ratio.&quot;);
+    	}
+<span class="fc" id="L169">		return (currentEnrollment / historicalEnrollment) * historicalFinalEnrollment;</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

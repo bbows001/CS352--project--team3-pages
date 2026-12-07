@@ -132,11 +132,27 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Calculates if the enrollment change is positive between two offerings.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEnrollmentSame(edu.odu.cs.cs350.Offering,edu.odu.cs.cs350.Offering)" class="member-name-link">isEnrollmentSame</a><wbr>(<a href="Offering.html" title="class in edu.odu.cs.cs350">Offering</a>&nbsp;previousOffering,
- <a href="Offering.html" title="class in edu.odu.cs.cs350">Offering</a>&nbsp;currentOffering)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#interpolateH(java.util.List,double)" class="member-name-link">interpolateH</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;double[]&gt;&nbsp;hSnaps,
+ double&nbsp;dTarget)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Linearly interpolates h(dTarget) from sorted (d, h) pairs.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEnrollmentSame(edu.odu.cs.cs350.Offering,edu.odu.cs.cs350.Offering)" class="member-name-link">isEnrollmentSame</a><wbr>(<a href="Offering.html" title="class in edu.odu.cs.cs350">Offering</a>&nbsp;previousOffering,
+ <a href="Offering.html" title="class in edu.odu.cs.cs350">Offering</a>&nbsp;currentOffering)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Checks whether enrollment is unchanged between two offerings.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#projectEnrollment(double,java.time.LocalDate,java.util.List,java.util.List,double,edu.odu.cs.cs350.EnrollmentWindow)" class="member-name-link">projectEnrollment</a><wbr>(double&nbsp;currentEnrollment,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;currentSnapshotDate,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&gt;&nbsp;historicalDates,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;&nbsp;historicalEnrollments,
+ double&nbsp;historicalFinal,
+ <a href="EnrollmentWindow.html" title="class in edu.odu.cs.cs350">EnrollmentWindow</a>&nbsp;window)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Projects final enrollment for a course section.</div>
 </div>
 </div>
 </div>
@@ -233,6 +249,46 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="interpolateH(java.util.List,double)">
+<h3>interpolateH</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">interpolateH</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;double[]&gt;&nbsp;hSnaps,
+ double&nbsp;dTarget)</span></div>
+<div class="block">Linearly interpolates h(dTarget) from sorted (d, h) pairs.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>hSnaps</code> - list of double[]{d, h}, sorted by d ascending</dd>
+<dd><code>dTarget</code> - the mapped date to interpolate at</dd>
+<dt>Returns:</dt>
+<dd>h(dTarget)</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if there aren't at least 2 historical snapshots</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="projectEnrollment(double,java.time.LocalDate,java.util.List,java.util.List,double,edu.odu.cs.cs350.EnrollmentWindow)">
+<h3>projectEnrollment</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">projectEnrollment</span><wbr><span class="parameters">(double&nbsp;currentEnrollment,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;currentSnapshotDate,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&gt;&nbsp;historicalDates,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;&nbsp;historicalEnrollments,
+ double&nbsp;historicalFinal,
+ <a href="EnrollmentWindow.html" title="class in edu.odu.cs.cs350">EnrollmentWindow</a>&nbsp;window)</span></div>
+<div class="block">Projects final enrollment for a course section.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>currentEnrollment</code> - enrollment at the latest current-semester snapshot</dd>
+<dd><code>currentSnapshotDate</code> - date of that snapshot</dd>
+<dd><code>historicalDates</code> - dates of historical snapshots</dd>
+<dd><code>historicalEnrollments</code> - corresponding enrollment values</dd>
+<dd><code>historicalFinal</code> - enrollment at the historical add deadline</dd>
+<dd><code>window</code> - Enrollment window</dd>
+<dt>Returns:</dt>
+<dd>projected enrollment at the add deadline</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="calculateProjectedEnrollment(double,double,double)">
 <h3>calculateProjectedEnrollment</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">calculateProjectedEnrollment</span><wbr><span class="parameters">(double&nbsp;currentEnrollment,
@@ -246,6 +302,8 @@ loadScripts(document, 'script');</script>
 <dd><code>historicalFinalEnrollment</code> - the final historical enrollment for the semester</dd>
 <dt>Returns:</dt>
 <dd>projected final enrollment</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if historical enrollment equals zero</dd>
 </dl>
 </section>
 </li>

@@ -41,7 +41,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">2.139s</div>
+<div class="counter">0.105s</div>
 <p>duration</p>
 </div>
 </td>
@@ -64,9 +64,6 @@
 <a href="#">Tests</a>
 </li>
 <li>
-<a href="#">Standard output</a>
-</li>
-<li>
 <a href="#">Standard error</a>
 </li>
 </ul>
@@ -82,107 +79,42 @@
 </thead>
 <tr>
 <td class="success">testFileReader()</td>
-<td class="success">0.003s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testMainCutoffDateIgnoresLaterSnapshots(Path)</td>
-<td class="success">0.094s</td>
+<td class="success">0.096s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testMainLoadsSnapshots()</td>
-<td class="success">2.008s</td>
+<td class="success">0.003s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testMainWithCutoffDate(Path)</td>
-<td class="success">0.033s</td>
+<td class="success">0.003s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testMainWithoutArguments()</td>
-<td class="success">0.001s</td>
+<td class="success">0.002s</td>
 <td class="success">passed</td>
 </tr>
 </table>
 </div>
 <div class="tab">
-<h2>Standard output</h2>
-<span class="code">
-<pre id="class-stdout">Snapshots loaded: 2
-Enrollment Window Elapsed Percentage: 100.0%
-Course      Current   Projected    Capacity
- CS112            0           0          15
- CS121G           0           0          40
- CS151            0           0          20
- CS153            0           0          20
- CS170            0           0          20
- CS222            0           0          20
- CS251            0           0          20
- CS252            0           0          20
- CS260            0           0          20
- CS261            0           0          20
- CS263            0           0          20
- CS270            0           0          40
- CS312            0           0          15
- CS315            0           0          30
- CS330            0           0          40
- CS337            0           0          20
- CS355            0           0          40
- CS361            0           0          40
- CS367            0           0          80
- CS368            0           0         100
- CS381            0           0          40
- CS390            0           0          40
- CS410            0           0          24
- CS417            0           0          20
- CS418            0           0          20
- CS450            0           0          20
- CS462            0           0          40
- CS463            0           0          40
- CS471            0           0          20
- CS480            0           0          20
- CS491            0           0           5
- CS497            0           0          50
- CS518            0           0          20
- CS550            0           0          20
- CS562            0           0          40
- CS563            0           0          40
- CS571            0           0          20
- CS580            0           0          20
- CS597            0           0           5
- CS620            0           0          20
- CS624            0           0          20
- CS625            0           0          20
- CS650            0           0          20
- CS668            0           0          60
- CS690            0           0          15
- CS697            0           0         270
- CS698            0           0         280
- CS699            0           0          70
- CS773            0           0          20
- CS873            0           0          20
- CS898            0           0          55
- CS899            0           0         651
- CS999            0           0          20
-Snapshots loaded: 2
-Enrollment Window Elapsed Percentage: 15.0%
-Course      Current   Projected    Capacity
- CS350           10          10          30
-</pre>
-<button class="clipboard-copy-btn" aria-label="Copy to clipboard" data-copy-element-id="class-stdout">Copy</button>
-</span>
-</div>
-<div class="tab">
 <h2>Standard error</h2>
 <span class="code">
-<pre id="class-stderr">Dec 04, 2026 8:35:57 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
-SEVERE: Insufficient snapshots in junit-4541356123531629542
-Dec 04, 2026 8:35:59 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
-SEVERE: Insufficient snapshots in 202610
-Dec 04, 2026 8:35:59 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
-SEVERE: Please provide a semester folder.
+<pre id="class-stderr">Dec 07, 2026 2:09:42 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+SEVERE: Insufficient snapshots in junit-13416645568930896469
+Error: Too few arguments. Minimum 3: &lt;histDir&gt; &lt;currDir&gt; &lt;reportPath&gt;
+Error: Too few arguments. Minimum 3: &lt;histDir&gt; &lt;currDir&gt; &lt;reportPath&gt;
+Dec 07, 2026 2:09:42 PM edu.odu.cs.cs350.EnrollmentProjectionSystem tryParseDate
+SEVERE: Invalid cutoff date (use YYYY-MM-DD)
+Dec 07, 2026 2:09:42 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+SEVERE: Please provide the appropriate arguments.
 </pre>
 <button class="clipboard-copy-btn" aria-label="Copy to clipboard" data-copy-element-id="class-stderr">Copy</button>
 </span>
@@ -195,7 +127,7 @@ SEVERE: Please provide a semester folder.
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.2.1</a> at Dec 4, 2026, 8:35:59 PM</p>
+<a href="https://www.gradle.org">Gradle 9.2.1</a> at Dec 7, 2026, 2:09:45 PM</p>
 </div>
 </div>
 </body>
