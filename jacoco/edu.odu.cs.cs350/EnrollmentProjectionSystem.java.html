@@ -162,7 +162,7 @@ public class EnrollmentProjectionSystem {
 
         }
 <span class="nc" id="L164">    }</span>
-
+    
     /**
      * Validates input from main hence why param is named the same.
      * @param args
@@ -183,7 +183,7 @@ public class EnrollmentProjectionSystem {
         // so historical dirs are args[0 .. args.length - 3] (or -4 if date present)
 <span class="fc" id="L184">        Path p = null;</span>
 
-<span class="fc bfc" id="L186" title="All 2 branches covered.">        for (int i = 0; i &lt;= historicalEndDateIndex; i++) {</span>
+<span class="fc bfc" id="L186" title="All 2 branches covered.">        for (int i= 0; i &lt;= historicalEndDateIndex; i++) {</span>
 <span class="fc" id="L187">            p = Paths.get(args[i]);</span>
 <span class="pc bpc" id="L188" title="1 of 2 branches missed.">            if (!Files.isDirectory(p)) {</span>
 <span class="nc" id="L189">                throw new IOException(&quot;Not a valid directory: &quot; + args[i]);</span>
