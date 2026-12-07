@@ -84,89 +84,94 @@ public class CalculateEPS {
 	 */
 	public double interpolateH(List&lt;double[]&gt; hSnaps, double dTarget) {
 <span class="fc bfc" id="L86" title="All 2 branches covered.">		if (hSnaps.size() &lt; 2) {</span>
-<span class="fc" id="L87">		    throw new IllegalStateException(&quot;Need at least 2 historical snapshots for interpolation.&quot;);</span>
+<span class="fc" id="L87">			throw new IllegalStateException(&quot;Need at least 2 historical snapshots for interpolation.&quot;);</span>
 		}
 
-<span class="fc bfc" id="L90" title="All 2 branches covered.">	    for (double[] snap : hSnaps) {</span>
-<span class="fc bfc" id="L91" title="All 2 branches covered.">	        if (snap[0] == dTarget) {</span>
+<span class="fc bfc" id="L90" title="All 2 branches covered.">		for (double[] snap : hSnaps) {</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">			if (snap[0] == dTarget) {</span>
 <span class="fc" id="L92">				return snap[1];</span>
 			}
-<span class="fc" id="L94">	    }</span>
+<span class="fc" id="L94">		}</span>
 
-<span class="fc bfc" id="L96" title="All 2 branches covered.">	    for (int i = 0; i &lt; hSnaps.size() - 1; i++) {</span>
-<span class="fc" id="L97">	        double dA = (hSnaps.get(i))[0];</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">		for (int i = 0; i &lt; hSnaps.size() - 1; i++) {</span>
+<span class="fc" id="L97">			double dA = (hSnaps.get(i))[0];</span>
 <span class="fc" id="L98">			double hA = (hSnaps.get(i))[1];</span>
-<span class="fc" id="L99">	        double dB = (hSnaps.get(i + 1))[0];</span>
+<span class="fc" id="L99">			double dB = (hSnaps.get(i + 1))[0];</span>
 <span class="fc" id="L100">			double hB = (hSnaps.get(i + 1))[1];</span>
-<span class="fc bfc" id="L101" title="All 4 branches covered.">	        if (dA &lt;= dTarget &amp;&amp; dTarget &lt;= dB) {</span>
-<span class="fc" id="L102">	            return hA + ((dTarget - dA) / (dB - dA)) * (hB - hA);</span>
-	        }
-	    }
+<span class="fc bfc" id="L101" title="All 4 branches covered.">			if (dA &lt;= dTarget &amp;&amp; dTarget &lt;= dB) {</span>
+<span class="fc" id="L102">				return hA + ((dTarget - dA) / (dB - dA)) * (hB - hA);</span>
+			}
+		}
 
-	    // Fallback: extrapolate from nearest endpoint
-	    double dA, hA, dB, hB;
-<span class="fc bfc" id="L108" title="All 2 branches covered.">	    if (dTarget &lt; (hSnaps.get(0))[0]) {</span>
-<span class="fc" id="L109">	        dA = (hSnaps.get(0))[0];</span>
+		// Fallback: extrapolate from nearest endpoint
+		double dA, hA, dB, hB;
+<span class="fc bfc" id="L108" title="All 2 branches covered.">		if (dTarget &lt; (hSnaps.get(0))[0]) {</span>
+<span class="fc" id="L109">			dA = (hSnaps.get(0))[0];</span>
 <span class="fc" id="L110">			hA = (hSnaps.get(0))[1];</span>
-<span class="fc" id="L111">	        dB = (hSnaps.get(1))[0];</span>
+<span class="fc" id="L111">			dB = (hSnaps.get(1))[0];</span>
 <span class="fc" id="L112">			hB = (hSnaps.get(1))[1];</span>
-	    } else {
-<span class="fc" id="L114">	        dA = hSnaps.get(hSnaps.size() - 2)[0];</span>
+		} else {
+<span class="fc" id="L114">			dA = hSnaps.get(hSnaps.size() - 2)[0];</span>
 <span class="fc" id="L115">			hA = hSnaps.get(hSnaps.size() - 2)[1];</span>
-<span class="fc" id="L116">	        dB = hSnaps.get(hSnaps.size() - 1)[0];</span>
+<span class="fc" id="L116">			dB = hSnaps.get(hSnaps.size() - 1)[0];</span>
 <span class="fc" id="L117">			hB = hSnaps.get(hSnaps.size() - 1)[1];</span>
-	    }
-<span class="fc" id="L119">	    return hA + ((dTarget - dA) / (dB - dA)) * (hB - hA);</span>
+		}
+<span class="fc" id="L119">		return hA + ((dTarget - dA) / (dB - dA)) * (hB - hA);</span>
 	}
 
 	/**
 	 * Projects final enrollment for a course section.
 	 *
-	 * @param currentEnrollment    enrollment at the latest current-semester snapshot
-	 * @param currentSnapshotDate  date of that snapshot
-	 * @param historicalDates      dates of historical snapshots
+	 * @param currentEnrollment     enrollment at the latest current-semester
+	 *                              snapshot
+	 * @param currentSnapshotDate   date of that snapshot
+	 * @param historicalDates       dates of historical snapshots
 	 * @param historicalEnrollments corresponding enrollment values
-	 * @param historicalFinal      enrollment at the historical add deadline
-	 * @param window 			   Enrollment window
+	 * @param historicalFinal       enrollment at the historical add deadline
+	 * @param window                Enrollment window
 	 * @return projected enrollment at the add deadline
 	 */
 	public double projectEnrollment(double currentEnrollment,
-	                                LocalDate currentSnapshotDate,
-	                                List&lt;LocalDate&gt; historicalDates,
-	                                List&lt;Double&gt; historicalEnrollments,
-	                                double historicalFinal,
-	                                EnrollmentWindow window) {
+			LocalDate currentSnapshotDate,
+			List&lt;LocalDate&gt; historicalDates,
+			List&lt;Double&gt; historicalEnrollments,
+			double historicalFinal,
+			EnrollmentWindow window) {
 
-<span class="fc" id="L140">	    double dPrime = window.getElapsedEnrollmentPercent(currentSnapshotDate) / 100.0;</span>
+<span class="fc" id="L141">		double dPrime = window.getElapsedEnrollmentPercent(currentSnapshotDate) / 100.0;</span>
 
-<span class="fc" id="L142">	    List&lt;double[]&gt; hMapped = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L143" title="All 2 branches covered.">	    for (int i = 0; i &lt; historicalDates.size(); i++) {</span>
-<span class="fc" id="L144">	        double d = window.getElapsedEnrollmentPercent(historicalDates.get(i)) / 100.0;</span>
-<span class="fc" id="L145">	        hMapped.add(new double[]{d, historicalEnrollments.get(i)});</span>
-	    }
-<span class="fc" id="L147">	    hMapped.sort(Comparator.comparingDouble(a -&gt; a[0]));</span>
+<span class="fc" id="L143">		List&lt;double[]&gt; hMapped = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">		for (int i = 0; i &lt; historicalDates.size(); i++) {</span>
+<span class="fc" id="L145">			double d = window.getElapsedEnrollmentPercent(historicalDates.get(i)) / 100.0;</span>
+<span class="fc" id="L146">			hMapped.add(new double[] { d, historicalEnrollments.get(i) });</span>
+		}
+<span class="fc" id="L148">		hMapped.sort(Comparator.comparingDouble(a -&gt; a[0]));</span>
 
-<span class="fc" id="L149">	    double hDPrime = interpolateH(hMapped, dPrime);</span>
-<span class="fc" id="L150">	    return calculateProjectedEnrollment(currentEnrollment, hDPrime, historicalFinal);</span>
+<span class="fc" id="L150">		double hDPrime = interpolateH(hMapped, dPrime);</span>
+<span class="fc" id="L151">		return calculateProjectedEnrollment(currentEnrollment, hDPrime, historicalFinal);</span>
 	}
 
 	/**
-	 * Calculates projected final enrollment based on current and historical enrollment.
+	 * Calculates projected final enrollment based on current and historical
+	 * enrollment.
 	 *
-	 * @param currentEnrollment the current semester enrollment
-	 * @param historicalEnrollment the historical enrollment at the corresponding point 
-	 * @param historicalFinalEnrollment the final historical enrollment for the semester
-	 * @return projected final enrollment 
+	 * @param currentEnrollment         the current semester enrollment
+	 * @param historicalEnrollment      the historical enrollment at the
+	 *                                  corresponding point
+	 * @param historicalFinalEnrollment the final historical enrollment for the
+	 *                                  semester
+	 * @return projected final enrollment
 	 * @throws IllegalArgumentException if historical enrollment equals zero
 	 */
 
-	public double calculateProjectedEnrollment(double currentEnrollment, double historicalEnrollment, double historicalFinalEnrollment) {
+	public double calculateProjectedEnrollment(double currentEnrollment, double historicalEnrollment,
+			double historicalFinalEnrollment) {
 		// Avoid division by zero
-<span class="fc bfc" id="L165" title="All 2 branches covered.">		if (historicalEnrollment == 0) {</span>
-<span class="fc" id="L166">        	throw new IllegalArgumentException(</span>
-        	    &quot;Historical enrollment at d' is zero; cannot compute ratio.&quot;);
-    	}
-<span class="fc" id="L169">		return (currentEnrollment / historicalEnrollment) * historicalFinalEnrollment;</span>
+<span class="fc bfc" id="L170" title="All 2 branches covered.">		if (historicalEnrollment == 0) {</span>
+<span class="fc" id="L171">			throw new IllegalArgumentException(</span>
+					&quot;Historical enrollment at d' is zero; cannot compute ratio.&quot;);
+		}
+<span class="fc" id="L174">		return (currentEnrollment / historicalEnrollment) * historicalFinalEnrollment;</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

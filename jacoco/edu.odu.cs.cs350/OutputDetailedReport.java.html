@@ -114,15 +114,15 @@ public class OutputDetailedReport {
     /**
      * Calculate the enrollment for a course in a snapshot.
      * 
-     * @param snapshot the enrollment period
+     * @param snapshot   the enrollment period
      * @param courseName the name of the course
      * @return the total course enrollment for the snapshot
      */
 
-    private int calculateSnapshotEnrollment(List&lt;Section&gt; snapshot, String courseName){
+    private int calculateSnapshotEnrollment(List&lt;Section&gt; snapshot, String courseName) {
 <span class="fc" id="L123">        int enrollment = 0;</span>
-<span class="fc bfc" id="L124" title="All 2 branches covered.">        for (Section section : snapshot){</span>
-<span class="fc bfc" id="L125" title="All 6 branches covered.">            if(section.getCourseName().equals(courseName) &amp;&amp; (!section.hasLink()|| section.isLecture())){</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">        for (Section section : snapshot) {</span>
+<span class="fc bfc" id="L125" title="All 6 branches covered.">            if (section.getCourseName().equals(courseName) &amp;&amp; (!section.hasLink() || section.isLecture())) {</span>
 <span class="fc" id="L126">                enrollment += section.getCurrentEnrollment();</span>
             }
 <span class="fc" id="L128">        }</span>
@@ -171,7 +171,7 @@ public class OutputDetailedReport {
     /**
      * Create a worksheet for individual course if there is not one.
      * 
-     * @param workbook  the Excel workbook
+     * @param workbook   the Excel workbook
      * @param courseName the name of the course
      * 
      */
@@ -183,52 +183,53 @@ public class OutputDetailedReport {
 
     /**
      * Create course enrollment history for a single course.
-     * @param workbook the Excel workbook   
-     * @param snapshots the enrollment snapshots
+     * 
+     * @param workbook   the Excel workbook
+     * @param snapshots  the enrollment snapshots
      * @param courseName the name of the course
-     * @param dates the snapshot dates
+     * @param dates      the snapshot dates
      */
 
-    public void createCourseEnrollmentHistory(Workbook workbook, List&lt;List&lt;Section&gt;&gt; snapshots, 
-        List&lt;LocalDate&gt; dates, String courseName) {
+    public void createCourseEnrollmentHistory(Workbook workbook, List&lt;List&lt;Section&gt;&gt; snapshots,
+            List&lt;LocalDate&gt; dates, String courseName) {
 
-<span class="fc" id="L195">        createCourseWorksheet(workbook, courseName);</span>
-<span class="fc" id="L196">        Sheet sheet = workbook.getSheet(courseName);</span>
-<span class="fc" id="L197">        Row header = sheet.createRow(0);</span>
-<span class="fc" id="L198">        header.createCell(0).setCellValue(&quot;Snapshot Date&quot;);</span>
-<span class="fc" id="L199">        header.createCell(1).setCellValue(&quot;Enrollment&quot;);</span>
-        
-<span class="fc bfc" id="L201" title="All 2 branches covered.">        for(int i = 0; i &lt; snapshots.size(); i++){       </span>
-<span class="fc" id="L202">            int enrollment = calculateSnapshotEnrollment(snapshots.get(i), courseName);</span>
+<span class="fc" id="L196">        createCourseWorksheet(workbook, courseName);</span>
+<span class="fc" id="L197">        Sheet sheet = workbook.getSheet(courseName);</span>
+<span class="fc" id="L198">        Row header = sheet.createRow(0);</span>
+<span class="fc" id="L199">        header.createCell(0).setCellValue(&quot;Snapshot Date&quot;);</span>
+<span class="fc" id="L200">        header.createCell(1).setCellValue(&quot;Enrollment&quot;);</span>
 
-<span class="fc" id="L204">            Row row = sheet.createRow(i+1);</span>
-<span class="fc" id="L205">                row.createCell(0).setCellValue(dates.get(i).toString());</span>
-<span class="fc" id="L206">                row.createCell(1).setCellValue(enrollment);</span>
-            }
-<span class="fc" id="L208">        }</span>
+<span class="fc bfc" id="L202" title="All 2 branches covered.">        for (int i = 0; i &lt; snapshots.size(); i++) {</span>
+<span class="fc" id="L203">            int enrollment = calculateSnapshotEnrollment(snapshots.get(i), courseName);</span>
+
+<span class="fc" id="L205">            Row row = sheet.createRow(i + 1);</span>
+<span class="fc" id="L206">            row.createCell(0).setCellValue(dates.get(i).toString());</span>
+<span class="fc" id="L207">            row.createCell(1).setCellValue(enrollment);</span>
+        }
+<span class="fc" id="L209">    }</span>
 
     /**
      * Create course worksheets from enrollment snapshotdata automatically.
      * 
-     * @param workbook the Excel workbook
+     * @param workbook  the Excel workbook
      * @param snapshots the enrollment snapshots
-     * @param dates the snapshot dates  
+     * @param dates     the snapshot dates
      */
 
     public void addCourseEnrollmentHistory(Workbook workbook, List&lt;List&lt;Section&gt;&gt; snapshots,
-        List&lt;LocalDate&gt; dates) {
-<span class="fc" id="L220">            Set&lt;String&gt; courses = new TreeSet&lt;&gt;();</span>
-<span class="fc bfc" id="L221" title="All 2 branches covered.">            for (List&lt;Section&gt; snapshot: snapshots){</span>
-<span class="fc bfc" id="L222" title="All 2 branches covered.">                for(Section section : snapshot){</span>
-<span class="fc bfc" id="L223" title="All 4 branches covered.">                    if (!section.hasLink() || section.isLecture()){</span>
-<span class="fc" id="L224">                        courses.add(section.getCourseName());</span>
-                    }
-<span class="fc" id="L226">                }</span>
+            List&lt;LocalDate&gt; dates) {
+<span class="fc" id="L221">        Set&lt;String&gt; courses = new TreeSet&lt;&gt;();</span>
+<span class="fc bfc" id="L222" title="All 2 branches covered.">        for (List&lt;Section&gt; snapshot : snapshots) {</span>
+<span class="fc bfc" id="L223" title="All 2 branches covered.">            for (Section section : snapshot) {</span>
+<span class="fc bfc" id="L224" title="All 4 branches covered.">                if (!section.hasLink() || section.isLecture()) {</span>
+<span class="fc" id="L225">                    courses.add(section.getCourseName());</span>
+                }
 <span class="fc" id="L227">            }</span>
-            
-<span class="fc bfc" id="L229" title="All 2 branches covered.">            for(String courseName: courses){</span>
-<span class="fc" id="L230">                createCourseEnrollmentHistory(workbook, snapshots, dates, courseName);</span>
-<span class="fc" id="L231">            }</span>
+<span class="fc" id="L228">        }</span>
+
+<span class="fc bfc" id="L230" title="All 2 branches covered.">        for (String courseName : courses) {</span>
+<span class="fc" id="L231">            createCourseEnrollmentHistory(workbook, snapshots, dates, courseName);</span>
 <span class="fc" id="L232">        }</span>
-    }
+<span class="fc" id="L233">    }</span>
+}
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
