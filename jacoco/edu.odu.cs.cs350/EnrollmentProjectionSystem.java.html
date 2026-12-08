@@ -53,9 +53,9 @@ public class EnrollmentProjectionSystem {
 
         try {
 <span class="fc" id="L55">            validateInput(args);</span>
-<span class="fc" id="L56">        } catch (IOException e) {</span>
-<span class="fc" id="L57">            LOGGER.severe(e.getMessage());</span>
-<span class="fc" id="L58">            return;</span>
+<span class="nc" id="L56">        } catch (IOException e) {</span>
+<span class="nc" id="L57">            LOGGER.severe(e.getMessage());</span>
+<span class="nc" id="L58">            return;</span>
 <span class="fc" id="L59">        }</span>
 
         // Parse from the end of args
@@ -163,8 +163,8 @@ public class EnrollmentProjectionSystem {
 <span class="fc" id="L163">            String dateString = fileName.replace(&quot;.csv&quot;, &quot;&quot;);</span>
 <span class="fc" id="L164">            LocalDate date = LocalDate.parse(dateString);</span>
 
-<span class="pc bpc" id="L166" title="3 of 4 branches missed.">            if (cutoffDate != null &amp;&amp; date.isAfter(cutoffDate)) {</span>
-<span class="nc" id="L167">                continue;</span>
+<span class="fc bfc" id="L166" title="All 4 branches covered.">            if (cutoffDate != null &amp;&amp; date.isAfter(cutoffDate)) {</span>
+<span class="fc" id="L167">                continue;</span>
             }
 <span class="pc bpc" id="L169" title="1 of 2 branches missed.">            if (date.isBefore(window.getStartDate())) {</span>
 <span class="nc" id="L170">                continue;</span>
@@ -189,8 +189,8 @@ public class EnrollmentProjectionSystem {
      */
     private static void validateInput(String[] args) throws IOException {
         // Need at least: 1 historical + 1 current + 1 report = 3
-<span class="fc bfc" id="L192" title="All 2 branches covered.">        if (args.length &lt; 3) {</span>
-<span class="fc" id="L193">            throw new IOException(&quot;Too few arguments. Minimum 3: &lt;histDir&gt; &lt;currDir&gt; &lt;reportPath&gt;&quot;);</span>
+<span class="pc bpc" id="L192" title="1 of 2 branches missed.">        if (args.length &lt; 3) {</span>
+<span class="nc" id="L193">            throw new IOException(&quot;Too few arguments. Minimum 3: &lt;histDir&gt; &lt;currDir&gt; &lt;reportPath&gt;&quot;);</span>
         }
 
         // Validate cut off date and set up index for historical data
