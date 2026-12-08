@@ -240,9 +240,9 @@ public class EnrollmentProjectionSystem {
             try {
                 // Ensures YYYY-MM-DD format
 <span class="fc" id="L242">                return LocalDate.parse(d, DateTimeFormatter.ISO_LOCAL_DATE);</span>
-<span class="fc" id="L243">            } catch (DateTimeParseException e) {</span>
-<span class="fc" id="L244">                LOGGER.severe(&quot;Invalid cutoff date (use YYYY-MM-DD)&quot;);</span>
-<span class="fc" id="L245">                throw e;</span>
+<span class="nc" id="L243">            } catch (DateTimeParseException e) {</span>
+<span class="nc" id="L244">                LOGGER.severe(&quot;Invalid cutoff date (use YYYY-MM-DD)&quot;);</span>
+<span class="nc" id="L245">                throw e;</span>
             }
         }
 <span class="fc" id="L248">        return null;</span>
