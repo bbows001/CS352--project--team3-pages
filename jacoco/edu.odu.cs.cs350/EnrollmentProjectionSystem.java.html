@@ -54,7 +54,7 @@ public class EnrollmentProjectionSystem {
         try {
 <span class="fc" id="L55">            validateInput(args);</span>
 <span class="fc" id="L56">        } catch (IOException e) {</span>
-<span class="fc" id="L57">            System.err.println(&quot;Error: &quot; + e.getMessage());</span>
+<span class="fc" id="L57">            LOGGER.severe(e.getMessage());</span>
 <span class="fc" id="L58">            return;</span>
 <span class="fc" id="L59">        }</span>
 
