@@ -185,16 +185,17 @@ public class EnrollmentProjectionSystem {
      * 
      * @param args
      * @throws IOException for invalid args (i.e. not enough args or invalid paths)
+     * @throws DateTimeParseException if the cutoff date is invalid
      */
     private static void validateInput(String[] args) throws IOException {
         // Need at least: 1 historical + 1 current + 1 report = 3
-<span class="fc bfc" id="L191" title="All 2 branches covered.">        if (args.length &lt; 3) {</span>
-<span class="fc" id="L192">            throw new IOException(&quot;Too few arguments. Minimum 3: &lt;histDir&gt; &lt;currDir&gt; &lt;reportPath&gt;&quot;);</span>
+<span class="fc bfc" id="L192" title="All 2 branches covered.">        if (args.length &lt; 3) {</span>
+<span class="fc" id="L193">            throw new IOException(&quot;Too few arguments. Minimum 3: &lt;histDir&gt; &lt;currDir&gt; &lt;reportPath&gt;&quot;);</span>
         }
 
         // Validate cut off date and set up index for historical data
-<span class="pc bpc" id="L196" title="1 of 4 branches missed.">        boolean hasDate = (args.length &gt;= 4) &amp;&amp; (tryParseDate(args[args.length - 1]) != null);</span>
-<span class="fc bfc" id="L197" title="All 2 branches covered.">        int historicalEndDateIndex = args.length - 3 - (hasDate ? 1 : 0); // index of last possible historical dir</span>
+<span class="pc bpc" id="L197" title="1 of 4 branches missed.">        boolean hasDate = (args.length &gt;= 4) &amp;&amp; (tryParseDate(args[args.length - 1]) != null);</span>
+<span class="fc bfc" id="L198" title="All 2 branches covered.">        int historicalEndDateIndex = args.length - 3 - (hasDate ? 1 : 0); // index of last possible historical dir</span>
 
         // Validate that each hist dir (and curr dir) is an existing dir &amp; contains
         // dates.txt
@@ -202,28 +203,28 @@ public class EnrollmentProjectionSystem {
         // so historical dirs are args[0 .. args.length - 3] (or -4 if date present)
         Path p;
 
-<span class="fc bfc" id="L205" title="All 2 branches covered.">        for (int i = 0; i &lt;= historicalEndDateIndex; i++) {</span>
-<span class="fc" id="L206">            p = Paths.get(args[i]);</span>
-<span class="pc bpc" id="L207" title="1 of 2 branches missed.">            if (!Files.isDirectory(p)) {</span>
-<span class="nc" id="L208">                throw new IOException(&quot;Not a valid directory: &quot; + args[i]);</span>
-<span class="pc bpc" id="L209" title="1 of 2 branches missed.">            } else if (!Files.isRegularFile(p.resolve(&quot;dates.txt&quot;))) {</span>
-<span class="nc" id="L210">                throw new IOException(&quot;Missing dates.txt in &quot; + p.toString());</span>
+<span class="fc bfc" id="L206" title="All 2 branches covered.">        for (int i = 0; i &lt;= historicalEndDateIndex; i++) {</span>
+<span class="fc" id="L207">            p = Paths.get(args[i]);</span>
+<span class="pc bpc" id="L208" title="1 of 2 branches missed.">            if (!Files.isDirectory(p)) {</span>
+<span class="nc" id="L209">                throw new IOException(&quot;Not a valid directory: &quot; + args[i]);</span>
+<span class="pc bpc" id="L210" title="1 of 2 branches missed.">            } else if (!Files.isRegularFile(p.resolve(&quot;dates.txt&quot;))) {</span>
+<span class="nc" id="L211">                throw new IOException(&quot;Missing dates.txt in &quot; + p.toString());</span>
             }
         }
 
         // Validate curr dir
-<span class="fc" id="L215">        p = Paths.get(args[historicalEndDateIndex + 1]);</span>
-<span class="pc bpc" id="L216" title="1 of 2 branches missed.">        if (!Files.isDirectory(p)) {</span>
-<span class="nc" id="L217">            throw new IOException(&quot;Not a valid directory: &quot; + p.toString());</span>
-<span class="pc bpc" id="L218" title="1 of 2 branches missed.">        } else if (!Files.isRegularFile(p.resolve(&quot;dates.txt&quot;))) {</span>
-<span class="nc" id="L219">            throw new IOException(&quot;Missing dates.txt in &quot; + p.toString());</span>
+<span class="fc" id="L216">        p = Paths.get(args[historicalEndDateIndex + 1]);</span>
+<span class="pc bpc" id="L217" title="1 of 2 branches missed.">        if (!Files.isDirectory(p)) {</span>
+<span class="nc" id="L218">            throw new IOException(&quot;Not a valid directory: &quot; + p.toString());</span>
+<span class="pc bpc" id="L219" title="1 of 2 branches missed.">        } else if (!Files.isRegularFile(p.resolve(&quot;dates.txt&quot;))) {</span>
+<span class="nc" id="L220">            throw new IOException(&quot;Missing dates.txt in &quot; + p.toString());</span>
         }
 
         // Validate that report path is .xlsx
-<span class="pc bpc" id="L223" title="1 of 2 branches missed.">        if (!args[historicalEndDateIndex + 2].endsWith(&quot;.xlsx&quot;)) {</span>
-<span class="nc" id="L224">            throw new IOException(&quot;Report file must end in .xlsx: &quot; + args[historicalEndDateIndex + 2]);</span>
+<span class="pc bpc" id="L224" title="1 of 2 branches missed.">        if (!args[historicalEndDateIndex + 2].endsWith(&quot;.xlsx&quot;)) {</span>
+<span class="nc" id="L225">            throw new IOException(&quot;Report file must end in .xlsx: &quot; + args[historicalEndDateIndex + 2]);</span>
         }
-<span class="fc" id="L226">    }</span>
+<span class="fc" id="L227">    }</span>
 
     /**
      * Parses date (mainly used for cutoff date arg).
@@ -235,16 +236,16 @@ public class EnrollmentProjectionSystem {
      */
     private static LocalDate tryParseDate(String d) {
         // Checks if the string is not a path
-<span class="pc bpc" id="L238" title="2 of 4 branches missed.">        if (!d.contains(&quot;/&quot;) &amp;&amp; !d.contains(&quot;\\&quot;)) {</span>
+<span class="pc bpc" id="L239" title="2 of 4 branches missed.">        if (!d.contains(&quot;/&quot;) &amp;&amp; !d.contains(&quot;\\&quot;)) {</span>
             try {
                 // Ensures YYYY-MM-DD format
-<span class="fc" id="L241">                return LocalDate.parse(d, DateTimeFormatter.ISO_LOCAL_DATE);</span>
-<span class="fc" id="L242">            } catch (DateTimeParseException e) {</span>
-<span class="fc" id="L243">                LOGGER.severe(&quot;Invalid cutoff date (use YYYY-MM-DD)&quot;);</span>
-<span class="fc" id="L244">                throw e;</span>
+<span class="fc" id="L242">                return LocalDate.parse(d, DateTimeFormatter.ISO_LOCAL_DATE);</span>
+<span class="fc" id="L243">            } catch (DateTimeParseException e) {</span>
+<span class="fc" id="L244">                LOGGER.severe(&quot;Invalid cutoff date (use YYYY-MM-DD)&quot;);</span>
+<span class="fc" id="L245">                throw e;</span>
             }
         }
-<span class="nc" id="L247">        return null;</span>
+<span class="nc" id="L248">        return null;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
