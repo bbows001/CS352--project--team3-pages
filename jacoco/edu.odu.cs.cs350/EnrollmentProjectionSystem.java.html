@@ -227,10 +227,10 @@ public class EnrollmentProjectionSystem {
 <span class="fc" id="L227">    }</span>
 
     /**
-     * Parses date (mainly used for cutoff date arg).
+     * Parses date (mainly used for cutoff date arg) from the command-line.
      * 
-     * @param d
-     * @return the parsed date
+     * @param d the command-line argument to examine
+     * @return the parsed date, or null if the argument is not a date
      * @throws DateTimeParseException is parse fails (i.e. not a date or invalid
      *                                format)
      */
