@@ -161,17 +161,24 @@ public class CalculateEPS {
 	 * @param historicalFinalEnrollment the final historical enrollment for the
 	 *                                  semester
 	 * @return projected final enrollment
-	 * @throws IllegalArgumentException if historical enrollment equals zero
+	 * @throws IllegalArgumentException if any enrollment is negative or if historical enrollment equals zero
 	 */
 
 	public double calculateProjectedEnrollment(double currentEnrollment, double historicalEnrollment,
 			double historicalFinalEnrollment) {
+		
+		//Checks if current, historical, or historical final enrollment is negative
+<span class="fc bfc" id="L171" title="All 6 branches covered.">		if (currentEnrollment &lt; 0 || historicalEnrollment &lt; 0 || historicalFinalEnrollment &lt; 0) {</span>
+<span class="fc" id="L172">		    throw new IllegalArgumentException(</span>
+		            &quot;Enrollment cannot be negative.&quot;);
+		}
+		
 		// Avoid division by zero
-<span class="fc bfc" id="L170" title="All 2 branches covered.">		if (historicalEnrollment == 0) {</span>
-<span class="fc" id="L171">			throw new IllegalArgumentException(</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">		if (historicalEnrollment == 0) {</span>
+<span class="fc" id="L178">			throw new IllegalArgumentException(</span>
 					&quot;Historical enrollment at d' is zero; cannot compute ratio.&quot;);
 		}
-<span class="fc" id="L174">		return (currentEnrollment / historicalEnrollment) * historicalFinalEnrollment;</span>
+<span class="fc" id="L181">		return (currentEnrollment / historicalEnrollment) * historicalFinalEnrollment;</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
