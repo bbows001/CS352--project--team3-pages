@@ -30,15 +30,15 @@ public class EnrollmentProjectionSystem {
 <span class="fc" id="L30">    private static final Logger LOGGER = Logger.getLogger(EnrollmentProjectionSystem.class.getName());</span>
 
     /**
-     * Starts the Enrollment Projection System and reads and validates the
-     * enrollment data.
+     * Starts the Enrollment Projection System, reads enrollment data,
+     * and generates summary and detailed enrollment reports.
      *
-     * @param args semester folder path from the command line,
-     *             optionally
-     *             followed by an enrollment cutoff date
-     *             (YYYY-MM-DD)
-     * @throws IOException if there is no semester folder or an error reading the
-     *                     folder/files
+     * @param args command-line arguments containing one or more historical
+     *             semester directories, the current semester directory,
+     *             the Excel report output path, and an optional enrollment
+     *             cutoff date (YYYY-MM-DD)
+     * @throws IOException if an error occurs while reading enrollment
+     *                     data or writing the report
      */
     public static void main(String[] args) throws IOException {
 <span class="fc bfc" id="L44" title="All 2 branches covered.">        if (args.length == 0) {</span>
