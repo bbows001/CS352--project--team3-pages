@@ -139,14 +139,14 @@ public class EnrollmentWindow {
 	 */
 	public double getNormalizedEnrollmentDate(LocalDate snapshotDate) {
 
-<span class="pc bpc" id="L142" title="1 of 2 branches missed.">	    if (snapshotDate == null) {</span>
-<span class="nc" id="L143">	        throw new IllegalArgumentException(&quot;Snapshot date cannot be null.&quot;);</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">	    if (snapshotDate == null) {</span>
+<span class="fc" id="L143">	        throw new IllegalArgumentException(&quot;Snapshot date cannot be null.&quot;);</span>
 	    }
 
 <span class="fc" id="L146">	    long duration = getDuration();</span>
 
-<span class="pc bpc" id="L148" title="1 of 2 branches missed.">	    if (duration &lt;= 0) {</span>
-<span class="nc" id="L149">	        throw new IllegalArgumentException(&quot;Invalid enrollment window duration.&quot;);</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">	    if (duration &lt;= 0) {</span>
+<span class="fc" id="L149">	        throw new IllegalArgumentException(&quot;Invalid enrollment window duration.&quot;);</span>
 	    }
 
 <span class="fc" id="L152">	    long elapsedDays = ChronoUnit.DAYS.between(startDate, snapshotDate);</span>
