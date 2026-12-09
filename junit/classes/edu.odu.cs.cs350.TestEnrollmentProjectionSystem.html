@@ -41,7 +41,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">1.348s</div>
+<div class="counter">1.050s</div>
 <p>duration</p>
 </div>
 </td>
@@ -82,17 +82,17 @@
 </thead>
 <tr>
 <td class="success">testCalculateCourseProjection()</td>
-<td class="success">0.005s</td>
-<td class="success">passed</td>
-</tr>
-<tr>
-<td class="success">testCalculateCourseProjectionInterpolatesDeadline()</td>
 <td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
-<td class="success">testCalculateCourseProjectionMissingHistoricalCourse()</td>
+<td class="success">testCalculateCourseProjectionInterpolatesDeadline()</td>
 <td class="success">0s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testCalculateCourseProjectionMissingHistoricalCourse()</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -107,7 +107,7 @@
 </tr>
 <tr>
 <td class="success">testCollectCourseEnrollmentHistoryEmptySnapshots()</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -127,12 +127,12 @@
 </tr>
 <tr>
 <td class="success">testCreateEnrollmentProjectionSystem()</td>
-<td class="success">0.033s</td>
+<td class="success">0.003s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testFileReader(Path)</td>
-<td class="success">0.009s</td>
+<td class="success">0.008s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -142,22 +142,22 @@
 </tr>
 <tr>
 <td class="success">testInvalidArgs(Path)</td>
-<td class="success">0.059s</td>
+<td class="success">0.038s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testMainCutoffDateIgnoresLaterSnapshots(Path)</td>
-<td class="success">0.053s</td>
+<td class="success">0.036s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testMainLoadsSnapshots(Path)</td>
-<td class="success">1.054s</td>
+<td class="success">0.827s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testMainWithCutoffDate(Path)</td>
-<td class="success">0.126s</td>
+<td class="success">0.127s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -172,20 +172,22 @@
 <span class="code">
 <pre id="class-stdout">Current snapshots loaded: 3
 
-Historical semester: C:\Users\RMCKEN~1\AppData\Local\Temp\junit-326099650606740526
+Historical semester: C:\Users\RMCKEN~1\AppData\Local\Temp\junit-17702516287427337078
 Historical snapshots: 3
 Historical snapshot dates: 3
 
-Enrollment Window Elapsed Percentage: 31.666666666666664%
+Enrollment Window Elapsed Percentage: 31.67%
+
 Course      Current   Projected    Capacity
  CS350           10          10          30
 Current snapshots loaded: 2
 
-Historical semester: C:\Users\RMCKEN~1\AppData\Local\Temp\junit-2179603594067709410
+Historical semester: C:\Users\RMCKEN~1\AppData\Local\Temp\junit-6700279314675482869
 Historical snapshots: 3
 Historical snapshot dates: 3
 
-Enrollment Window Elapsed Percentage: 15.0%
+Enrollment Window Elapsed Percentage: 15.00%
+
 Course      Current   Projected    Capacity
  CS350           10          10          30
 </pre>
@@ -195,19 +197,19 @@ Course      Current   Projected    Capacity
 <div class="tab">
 <h2>Standard error</h2>
 <span class="code">
-<pre id="class-stderr">Dec 08, 2026 11:28:29 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+<pre id="class-stderr">Dec 08, 2026 11:55:09 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
 SEVERE: Not a valid directory: missing folder
-Dec 08, 2026 11:28:29 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+Dec 08, 2026 11:55:09 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
 SEVERE: Report file must end in .xlsx: report.txt
-Dec 08, 2026 11:28:29 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
-SEVERE: Missing dates.txt in directory: C:\Users\RMCKEN~1\AppData\Local\Temp\junit-4885371936765753386
-Dec 08, 2026 11:28:29 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
-SEVERE: Insufficient snapshots in junit-8097645872040179503
-Dec 08, 2026 11:28:29 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+Dec 08, 2026 11:55:09 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+SEVERE: Missing dates.txt in directory: C:\Users\RMCKEN~1\AppData\Local\Temp\junit-11687462183279360776
+Dec 08, 2026 11:55:09 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+SEVERE: Insufficient snapshots in junit-14752822896006676784
+Dec 08, 2026 11:55:09 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
 SEVERE: Too few arguments. Minimum 3: &lt;histDir&gt; &lt;currDir&gt; &lt;reportPath&gt;
-Dec 08, 2026 11:28:30 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
-SEVERE: Insufficient snapshots in junit-8643081390142376748
-Dec 08, 2026 11:28:30 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+Dec 08, 2026 11:55:10 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+SEVERE: Insufficient snapshots in junit-4094070622462606566
+Dec 08, 2026 11:55:10 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
 SEVERE: Please provide the appropriate arguments.
 </pre>
 <button class="clipboard-copy-btn" aria-label="Copy to clipboard" data-copy-element-id="class-stderr">Copy</button>
@@ -221,7 +223,7 @@ SEVERE: Please provide the appropriate arguments.
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.2.1</a> at Dec 8, 2026, 11:28:31 PM</p>
+<a href="https://www.gradle.org">Gradle 9.2.1</a> at Dec 8, 2026, 11:55:11 PM</p>
 </div>
 </div>
 </body>

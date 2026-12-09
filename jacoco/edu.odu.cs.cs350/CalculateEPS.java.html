@@ -16,18 +16,21 @@ public class CalculateEPS {
 	 * calculated.
 	 */
 	public static class ZeroHistoricalEnrollmentException extends IllegalArgumentException {
-
+		
+		/**
+		 * Creates an exception for zero historical enrollment.
+		 */
 		public ZeroHistoricalEnrollmentException() {
-<span class="fc" id="L21">			super(&quot;Historical enrollment at d' is zero; cannot compute ratio.&quot;);</span>
-<span class="fc" id="L22">		}</span>
+<span class="fc" id="L24">			super(&quot;Historical enrollment at d' is zero; cannot compute ratio.&quot;);</span>
+<span class="fc" id="L25">		}</span>
 	}
 
 	/**
 	 * Creates an enrollment projection calc.
 	 * 
 	 */
-<span class="fc" id="L29">	public CalculateEPS() {</span>
-<span class="fc" id="L30">	}</span>
+<span class="fc" id="L32">	public CalculateEPS() {</span>
+<span class="fc" id="L33">	}</span>
 
 	/**
 	 * Calculates the change in enrollment between two snapshots.
@@ -38,17 +41,17 @@ public class CalculateEPS {
 	 * @throws IllegalArgumentException if enrollment is negative
 	 */
 	public int calculateEnrollmentChanges(Offering previousOffering, Offering currentOffering) {
-<span class="fc" id="L41">		int previousEnrollment = previousOffering.getTotalEnrollment();</span>
-<span class="fc" id="L42">		int currentEnrollment = currentOffering.getTotalEnrollment();</span>
+<span class="fc" id="L44">		int previousEnrollment = previousOffering.getTotalEnrollment();</span>
+<span class="fc" id="L45">		int currentEnrollment = currentOffering.getTotalEnrollment();</span>
 
 		// If the total Enrollment of the previous Offering or the current Offering is
 		// negative
-<span class="fc bfc" id="L46" title="All 4 branches covered.">		if (previousEnrollment &lt; 0 || currentEnrollment &lt; 0) {</span>
-<span class="fc" id="L47">			throw new IllegalArgumentException(&quot;Enrollment in one or more Offering is negative.&quot;);</span>
+<span class="fc bfc" id="L49" title="All 4 branches covered.">		if (previousEnrollment &lt; 0 || currentEnrollment &lt; 0) {</span>
+<span class="fc" id="L50">			throw new IllegalArgumentException(&quot;Enrollment in one or more Offering is negative.&quot;);</span>
 		}
 
 		// returns the delta (-) if it lowered (+) if it grew
-<span class="fc" id="L51">		return currentEnrollment - previousEnrollment;</span>
+<span class="fc" id="L54">		return currentEnrollment - previousEnrollment;</span>
 	}
 
 	/**
@@ -59,7 +62,7 @@ public class CalculateEPS {
 	 * @return true if enrollment has increased, false if it decreased
 	 */
 	public boolean hasEnrollmentIncreased(Offering previousOffering, Offering currentOffering) {
-<span class="fc bfc" id="L62" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) &gt; 0;</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) &gt; 0;</span>
 	}
 
 	/**
@@ -70,7 +73,7 @@ public class CalculateEPS {
 	 * @return true if enrollment has decreased, false if it increased
 	 */
 	public boolean hasEnrollmentDecreased(Offering previousOffering, Offering currentOffering) {
-<span class="fc bfc" id="L73" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) &lt; 0;</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) &lt; 0;</span>
 	}
 
 	/**
@@ -82,7 +85,7 @@ public class CalculateEPS {
 	 */
 
 	public boolean isEnrollmentSame(Offering previousOffering, Offering currentOffering) {
-<span class="fc bfc" id="L85" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) == 0;</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">		return calculateEnrollmentChanges(previousOffering, currentOffering) == 0;</span>
 	}
 
 	/**
@@ -94,40 +97,40 @@ public class CalculateEPS {
 	 * @throws IllegalStateException if there aren't at least 2 historical snapshots
 	 */
 	public double interpolateH(List&lt;double[]&gt; hSnaps, double dTarget) {
-<span class="fc bfc" id="L97" title="All 2 branches covered.">		if (hSnaps.size() &lt; 2) {</span>
-<span class="fc" id="L98">			throw new IllegalStateException(&quot;Need at least 2 historical snapshots for interpolation.&quot;);</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">		if (hSnaps.size() &lt; 2) {</span>
+<span class="fc" id="L101">			throw new IllegalStateException(&quot;Need at least 2 historical snapshots for interpolation.&quot;);</span>
 		}
 
-<span class="fc bfc" id="L101" title="All 2 branches covered.">		for (double[] snap : hSnaps) {</span>
-<span class="fc bfc" id="L102" title="All 2 branches covered.">			if (snap[0] == dTarget) {</span>
-<span class="fc" id="L103">				return snap[1];</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">		for (double[] snap : hSnaps) {</span>
+<span class="fc bfc" id="L105" title="All 2 branches covered.">			if (snap[0] == dTarget) {</span>
+<span class="fc" id="L106">				return snap[1];</span>
 			}
-<span class="fc" id="L105">		}</span>
+<span class="fc" id="L108">		}</span>
 
-<span class="fc bfc" id="L107" title="All 2 branches covered.">		for (int i = 0; i &lt; hSnaps.size() - 1; i++) {</span>
-<span class="fc" id="L108">			double dA = (hSnaps.get(i))[0];</span>
-<span class="fc" id="L109">			double hA = (hSnaps.get(i))[1];</span>
-<span class="fc" id="L110">			double dB = (hSnaps.get(i + 1))[0];</span>
-<span class="fc" id="L111">			double hB = (hSnaps.get(i + 1))[1];</span>
-<span class="fc bfc" id="L112" title="All 4 branches covered.">			if (dA &lt;= dTarget &amp;&amp; dTarget &lt;= dB) {</span>
-<span class="fc" id="L113">				return hA + ((dTarget - dA) / (dB - dA)) * (hB - hA);</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">		for (int i = 0; i &lt; hSnaps.size() - 1; i++) {</span>
+<span class="fc" id="L111">			double dA = (hSnaps.get(i))[0];</span>
+<span class="fc" id="L112">			double hA = (hSnaps.get(i))[1];</span>
+<span class="fc" id="L113">			double dB = (hSnaps.get(i + 1))[0];</span>
+<span class="fc" id="L114">			double hB = (hSnaps.get(i + 1))[1];</span>
+<span class="fc bfc" id="L115" title="All 4 branches covered.">			if (dA &lt;= dTarget &amp;&amp; dTarget &lt;= dB) {</span>
+<span class="fc" id="L116">				return hA + ((dTarget - dA) / (dB - dA)) * (hB - hA);</span>
 			}
 		}
 
 		// Fallback: extrapolate from nearest endpoint
 		double dA, hA, dB, hB;
-<span class="fc bfc" id="L119" title="All 2 branches covered.">		if (dTarget &lt; (hSnaps.get(0))[0]) {</span>
-<span class="fc" id="L120">			dA = (hSnaps.get(0))[0];</span>
-<span class="fc" id="L121">			hA = (hSnaps.get(0))[1];</span>
-<span class="fc" id="L122">			dB = (hSnaps.get(1))[0];</span>
-<span class="fc" id="L123">			hB = (hSnaps.get(1))[1];</span>
+<span class="fc bfc" id="L122" title="All 2 branches covered.">		if (dTarget &lt; (hSnaps.get(0))[0]) {</span>
+<span class="fc" id="L123">			dA = (hSnaps.get(0))[0];</span>
+<span class="fc" id="L124">			hA = (hSnaps.get(0))[1];</span>
+<span class="fc" id="L125">			dB = (hSnaps.get(1))[0];</span>
+<span class="fc" id="L126">			hB = (hSnaps.get(1))[1];</span>
 		} else {
-<span class="fc" id="L125">			dA = hSnaps.get(hSnaps.size() - 2)[0];</span>
-<span class="fc" id="L126">			hA = hSnaps.get(hSnaps.size() - 2)[1];</span>
-<span class="fc" id="L127">			dB = hSnaps.get(hSnaps.size() - 1)[0];</span>
-<span class="fc" id="L128">			hB = hSnaps.get(hSnaps.size() - 1)[1];</span>
+<span class="fc" id="L128">			dA = hSnaps.get(hSnaps.size() - 2)[0];</span>
+<span class="fc" id="L129">			hA = hSnaps.get(hSnaps.size() - 2)[1];</span>
+<span class="fc" id="L130">			dB = hSnaps.get(hSnaps.size() - 1)[0];</span>
+<span class="fc" id="L131">			hB = hSnaps.get(hSnaps.size() - 1)[1];</span>
 		}
-<span class="fc" id="L130">		return hA + ((dTarget - dA) / (dB - dA)) * (hB - hA);</span>
+<span class="fc" id="L133">		return hA + ((dTarget - dA) / (dB - dA)) * (hB - hA);</span>
 	}
 
 	/**
@@ -146,18 +149,18 @@ public class CalculateEPS {
 			List&lt;LocalDate&gt; historicalDates, List&lt;Double&gt; historicalEnrollments, EnrollmentWindow currentWindow,
 			EnrollmentWindow historicalWindow) {
 
-<span class="fc" id="L149">		double dPrime = currentWindow.getNormalizedEnrollmentDate(currentSnapshotDate);</span>
+<span class="fc" id="L152">		double dPrime = currentWindow.getNormalizedEnrollmentDate(currentSnapshotDate);</span>
 
-<span class="fc" id="L151">		List&lt;double[]&gt; hMapped = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L152" title="All 2 branches covered.">		for (int i = 0; i &lt; historicalDates.size(); i++) {</span>
-<span class="fc" id="L153">			double d = historicalWindow.getNormalizedEnrollmentDate(historicalDates.get(i));</span>
-<span class="fc" id="L154">			hMapped.add(new double[] { d, historicalEnrollments.get(i) });</span>
+<span class="fc" id="L154">		List&lt;double[]&gt; hMapped = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L155" title="All 2 branches covered.">		for (int i = 0; i &lt; historicalDates.size(); i++) {</span>
+<span class="fc" id="L156">			double d = historicalWindow.getNormalizedEnrollmentDate(historicalDates.get(i));</span>
+<span class="fc" id="L157">			hMapped.add(new double[] { d, historicalEnrollments.get(i) });</span>
 		}
-<span class="fc" id="L156">		hMapped.sort(Comparator.comparingDouble(a -&gt; a[0]));</span>
+<span class="fc" id="L159">		hMapped.sort(Comparator.comparingDouble(a -&gt; a[0]));</span>
 
-<span class="fc" id="L158">		double hDPrime = interpolateH(hMapped, dPrime);</span>
-<span class="fc" id="L159">		double historicalFinal = interpolateH(hMapped, 1.0);</span>
-<span class="fc" id="L160">		return calculateProjectedEnrollment(currentEnrollment, hDPrime, historicalFinal);</span>
+<span class="fc" id="L161">		double hDPrime = interpolateH(hMapped, dPrime);</span>
+<span class="fc" id="L162">		double historicalFinal = interpolateH(hMapped, 1.0);</span>
+<span class="fc" id="L163">		return calculateProjectedEnrollment(currentEnrollment, hDPrime, historicalFinal);</span>
 	}
 
 	/**
@@ -178,15 +181,15 @@ public class CalculateEPS {
 			double historicalFinalEnrollment) {
 		
 		// Checks if current, historical, or historical final enrollment is negative
-<span class="fc bfc" id="L181" title="All 6 branches covered.">		if (currentEnrollment &lt; 0 || historicalEnrollment &lt; 0 || historicalFinalEnrollment &lt; 0) {</span>
-<span class="fc" id="L182">			throw new IllegalArgumentException(&quot;Enrollment cannot be negative.&quot;);</span>
+<span class="fc bfc" id="L184" title="All 6 branches covered.">		if (currentEnrollment &lt; 0 || historicalEnrollment &lt; 0 || historicalFinalEnrollment &lt; 0) {</span>
+<span class="fc" id="L185">			throw new IllegalArgumentException(&quot;Enrollment cannot be negative.&quot;);</span>
 		}
 
 		// Avoid division by zero
-<span class="fc bfc" id="L186" title="All 2 branches covered.">		if (historicalEnrollment == 0) {</span>
-<span class="fc" id="L187">		    throw new ZeroHistoricalEnrollmentException();</span>
+<span class="fc bfc" id="L189" title="All 2 branches covered.">		if (historicalEnrollment == 0) {</span>
+<span class="fc" id="L190">		    throw new ZeroHistoricalEnrollmentException();</span>
 		}
-<span class="fc" id="L189">		return (currentEnrollment / historicalEnrollment) * historicalFinalEnrollment;</span>
+<span class="fc" id="L192">		return (currentEnrollment / historicalEnrollment) * historicalFinalEnrollment;</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
