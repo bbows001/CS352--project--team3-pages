@@ -29,7 +29,7 @@
 </td>
 <td>
 <div class="infoBox" id="failures">
-<div class="counter">1</div>
+<div class="counter">0</div>
 <p>failures</p>
 </div>
 </td>
@@ -41,7 +41,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">1.700s</div>
+<div class="counter">1.907s</div>
 <p>duration</p>
 </div>
 </td>
@@ -50,8 +50,8 @@
 </div>
 </td>
 <td>
-<div class="infoBox failures" id="successRate">
-<div class="percent">93%</div>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
 <p>successful</p>
 </div>
 </td>
@@ -60,9 +60,6 @@
 </div>
 <div class="tab-container">
 <ul class="tabLinks">
-<li>
-<a href="#">Failed tests</a>
-</li>
 <li>
 <a href="#">Tests</a>
 </li>
@@ -73,28 +70,6 @@
 <a href="#">Standard error</a>
 </li>
 </ul>
-<div class="tab">
-<h2>Failed tests</h2>
-<div class="test">
-<a name="testCalculateCourseProjectionInterpolatesDeadline()"></a>
-<h3 class="failures">testCalculateCourseProjectionInterpolatesDeadline()</h3>
-<span class="code">
-<pre id="test-message-testCalculateCourseProjectionInterpolatesDeadline()">org.opentest4j.AssertionFailedError: expected: &lt;75.0&gt; but was: &lt;100.0&gt;
-	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-	at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:86)
-	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:81)
-	at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1014)
-	at app//edu.odu.cs.cs350.TestEnrollmentProjectionSystem.testCalculateCourseProjectionInterpolatesDeadline(TestEnrollmentProjectionSystem.java:326)
-	at java.base@25.0.3/java.lang.reflect.Method.invoke(Method.java:565)
-	at java.base@25.0.3/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at java.base@25.0.3/java.util.ArrayList.forEach(ArrayList.java:1604)
-</pre>
-<button class="clipboard-copy-btn" aria-label="Copy to clipboard" data-copy-element-id="test-message-testCalculateCourseProjectionInterpolatesDeadline()">Copy</button>
-</span>
-</div>
-</div>
 <div class="tab">
 <h2>Tests</h2>
 <table>
@@ -111,9 +86,9 @@
 <td class="success">passed</td>
 </tr>
 <tr>
-<td class="failures">testCalculateCourseProjectionInterpolatesDeadline()</td>
-<td class="failures">0.010s</td>
-<td class="failures">failed</td>
+<td class="success">testCalculateCourseProjectionInterpolatesDeadline()</td>
+<td class="success">0.001s</td>
+<td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testCollectCourseEnrollmentHistory()</td>
@@ -132,22 +107,22 @@
 </tr>
 <tr>
 <td class="success">testCollectCourseEnrollmentHistoryMissingCourse()</td>
-<td class="success">0s</td>
-<td class="success">passed</td>
-</tr>
-<tr>
-<td class="success">testCollectCourseEnrollmentHistoryMultipleSections()</td>
 <td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
+<td class="success">testCollectCourseEnrollmentHistoryMultipleSections()</td>
+<td class="success">0s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
 <td class="success">testCreateEnrollmentProjectionSystem()</td>
-<td class="success">0.006s</td>
+<td class="success">0.003s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testFileReader(Path)</td>
-<td class="success">0.007s</td>
+<td class="success">0.005s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -157,22 +132,22 @@
 </tr>
 <tr>
 <td class="success">testInvalidArgs(Path)</td>
-<td class="success">0.040s</td>
+<td class="success">0.039s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testMainCutoffDateIgnoresLaterSnapshots(Path)</td>
-<td class="success">0.049s</td>
+<td class="success">0.057s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testMainLoadsSnapshots(Path)</td>
-<td class="success">1.384s</td>
+<td class="success">1.601s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">testMainWithCutoffDate(Path)</td>
-<td class="success">0.196s</td>
+<td class="success">0.193s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -187,7 +162,7 @@
 <span class="code">
 <pre id="class-stdout">Current snapshots loaded: 3
 
-Historical semester: /tmp/junit-9876209202952969629
+Historical semester: /tmp/junit-18336401406010298241
 Historical snapshots: 3
 Historical snapshot dates: 3
 
@@ -196,7 +171,7 @@ Course      Current   Projected    Capacity
  CS350           10          10          30
 Current snapshots loaded: 2
 
-Historical semester: /tmp/junit-5636631364272525122
+Historical semester: /tmp/junit-17145787576551802975
 Historical snapshots: 3
 Historical snapshot dates: 3
 
@@ -210,19 +185,19 @@ Course      Current   Projected    Capacity
 <div class="tab">
 <h2>Standard error</h2>
 <span class="code">
-<pre id="class-stderr">Dec 08, 2026 8:53:44 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+<pre id="class-stderr">Dec 09, 2026 2:37:49 AM edu.odu.cs.cs350.EnrollmentProjectionSystem main
 SEVERE: Not a valid directory: missing folder
-Dec 08, 2026 8:53:44 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+Dec 09, 2026 2:37:49 AM edu.odu.cs.cs350.EnrollmentProjectionSystem main
 SEVERE: Report file must end in .xlsx: report.txt
-Dec 08, 2026 8:53:44 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
-SEVERE: Missing dates.txt in directory: /tmp/junit-17126848042467351555
-Dec 08, 2026 8:53:44 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
-SEVERE: Insufficient snapshots in junit-3727349566549118402
-Dec 08, 2026 8:53:44 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+Dec 09, 2026 2:37:49 AM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+SEVERE: Missing dates.txt in directory: /tmp/junit-1633753692250398494
+Dec 09, 2026 2:37:49 AM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+SEVERE: Insufficient snapshots in junit-8936610512504642249
+Dec 09, 2026 2:37:49 AM edu.odu.cs.cs350.EnrollmentProjectionSystem main
 SEVERE: Too few arguments. Minimum 3: &lt;histDir&gt; &lt;currDir&gt; &lt;reportPath&gt;
-Dec 08, 2026 8:53:45 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
-SEVERE: Insufficient snapshots in junit-15833562826483530878
-Dec 08, 2026 8:53:45 PM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+Dec 09, 2026 2:37:51 AM edu.odu.cs.cs350.EnrollmentProjectionSystem main
+SEVERE: Insufficient snapshots in junit-10658663313836241323
+Dec 09, 2026 2:37:51 AM edu.odu.cs.cs350.EnrollmentProjectionSystem main
 SEVERE: Please provide the appropriate arguments.
 </pre>
 <button class="clipboard-copy-btn" aria-label="Copy to clipboard" data-copy-element-id="class-stderr">Copy</button>
@@ -236,7 +211,7 @@ SEVERE: Please provide the appropriate arguments.
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.2.1</a> at Dec 8, 2026, 8:53:46 PM</p>
+<a href="https://www.gradle.org">Gradle 9.2.1</a> at Dec 9, 2026, 2:37:51 AM</p>
 </div>
 </div>
 </body>
