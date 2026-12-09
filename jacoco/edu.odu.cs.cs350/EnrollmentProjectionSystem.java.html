@@ -75,15 +75,14 @@ public class EnrollmentProjectionSystem {
 			EnrollmentWindow historicalWindow) {
 
 <span class="fc" id="L77">		List&lt;Double&gt; historicalEnrollments = collectCourseEnrollmentHistory(historicalSnapshots, courseName);</span>
-
-<span class="fc" id="L79">		CalculateEPS calculate = new CalculateEPS();</span>
+<span class="fc" id="L78">		CalculateEPS calculate = new CalculateEPS();</span>
 
 		try {
-<span class="fc" id="L82">			return calculate.projectEnrollment(currentEnrollment, currentSnapshotDate, historicalDates,</span>
+<span class="fc" id="L81">			return calculate.projectEnrollment(currentEnrollment, currentSnapshotDate, historicalDates,</span>
 					historicalEnrollments, currentWindow, historicalWindow);
 
-<span class="fc" id="L85">		} catch (CalculateEPS.ZeroHistoricalEnrollmentException e) {</span>
-<span class="fc" id="L86">			return currentEnrollment;</span>
+<span class="fc" id="L84">		} catch (CalculateEPS.ZeroHistoricalEnrollmentException e) {</span>
+<span class="fc" id="L85">			return currentEnrollment;</span>
 		}
 	}
 
@@ -103,22 +102,22 @@ public class EnrollmentProjectionSystem {
 			List&lt;List&lt;Section&gt;&gt; historicalSnapshots, List&lt;LocalDate&gt; historicalDates, EnrollmentWindow currentWindow,
 			EnrollmentWindow historicalWindow) {
 
-<span class="fc" id="L106">		Map&lt;String, Double&gt; projections = new TreeMap&lt;&gt;();</span>
+<span class="fc" id="L105">		Map&lt;String, Double&gt; projections = new TreeMap&lt;&gt;();</span>
 
-<span class="fc" id="L108">		Map&lt;String, Offering&gt; courses = Offering.groupOfferingByCourse(currentSnapshot);</span>
+<span class="fc" id="L107">		Map&lt;String, Offering&gt; courses = Offering.groupOfferingByCourse(currentSnapshot);</span>
 
-<span class="fc bfc" id="L110" title="All 2 branches covered.">		for (Map.Entry&lt;String, Offering&gt; entry : courses.entrySet()) {</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">		for (Map.Entry&lt;String, Offering&gt; entry : courses.entrySet()) {</span>
 
-<span class="fc" id="L112">			String courseName = entry.getKey();</span>
-<span class="fc" id="L113">			double currentEnrollment = entry.getValue().getTotalEnrollment();</span>
+<span class="fc" id="L111">			String courseName = entry.getKey();</span>
+<span class="fc" id="L112">			double currentEnrollment = entry.getValue().getTotalEnrollment();</span>
 
-<span class="fc" id="L115">			double projectedEnrollment = calculateCourseProjection(courseName, currentEnrollment, currentSnapshotDate,</span>
+<span class="fc" id="L114">			double projectedEnrollment = calculateCourseProjection(courseName, currentEnrollment, currentSnapshotDate,</span>
 					historicalSnapshots, historicalDates, currentWindow, historicalWindow);
 
-<span class="fc" id="L118">			projections.put(courseName, projectedEnrollment);</span>
-<span class="fc" id="L119">		}</span>
+<span class="fc" id="L117">			projections.put(courseName, projectedEnrollment);</span>
+<span class="fc" id="L118">		}</span>
 
-<span class="fc" id="L121">		return projections;</span>
+<span class="fc" id="L120">		return projections;</span>
 	}
 
 	/**
@@ -132,49 +131,49 @@ public class EnrollmentProjectionSystem {
 	 *                     writing the report
 	 */
 	public static void main(String[] args) throws IOException {
-<span class="fc bfc" id="L135" title="All 2 branches covered.">		if (args.length == 0) {</span>
-<span class="fc" id="L136">			LOGGER.severe(&quot;Please provide the appropriate arguments.&quot;);</span>
-<span class="fc" id="L137">			return;</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">		if (args.length == 0) {</span>
+<span class="fc" id="L135">			LOGGER.severe(&quot;Please provide the appropriate arguments.&quot;);</span>
+<span class="fc" id="L136">			return;</span>
 		}
 
-<span class="fc" id="L140">		List&lt;String&gt; historicalSemesterDirectories = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L139">		List&lt;String&gt; historicalSemesterDirectories = new ArrayList&lt;&gt;();</span>
 		String currentSemesterDirectory;
 		String reportPath;
 		LocalDate cutoffDate;
 
 		try {
-<span class="fc" id="L146">			validateInput(args);</span>
-<span class="fc" id="L147">		} catch (IOException e) {</span>
-<span class="fc" id="L148">			LOGGER.severe(e.getMessage());</span>
-<span class="fc" id="L149">			return;</span>
-<span class="fc" id="L150">		}</span>
+<span class="fc" id="L145">			validateInput(args);</span>
+<span class="fc" id="L146">		} catch (IOException e) {</span>
+<span class="fc" id="L147">			LOGGER.severe(e.getMessage());</span>
+<span class="fc" id="L148">			return;</span>
+<span class="fc" id="L149">		}</span>
 
 		// Parse from the end of args
-<span class="fc" id="L153">		int i = args.length - 1;</span>
+<span class="fc" id="L152">		int i = args.length - 1;</span>
 
 		// OPTIONAL: cut off date (last arg, if it looks like a date)
-<span class="fc" id="L156">		cutoffDate = tryParseDate(args[i]);</span>
-<span class="fc bfc" id="L157" title="All 2 branches covered.">		if (cutoffDate != null) {</span>
-<span class="fc" id="L158">			i--;</span>
+<span class="fc" id="L155">		cutoffDate = tryParseDate(args[i]);</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">		if (cutoffDate != null) {</span>
+<span class="fc" id="L157">			i--;</span>
 		}
 
 		// REQUIRED: report path
-<span class="fc" id="L162">		reportPath = args[i--];</span>
+<span class="fc" id="L161">		reportPath = args[i--];</span>
 
 		// REQUIRED: current semester directory
-<span class="fc" id="L165">		currentSemesterDirectory = args[i--];</span>
+<span class="fc" id="L164">		currentSemesterDirectory = args[i--];</span>
 
 		// historical semester directories
 		// REQUIRED: At least 1
-<span class="fc bfc" id="L169" title="All 2 branches covered.">		for (int j = 0; j &lt;= i; j++) {</span>
-<span class="fc" id="L170">			historicalSemesterDirectories.add(args[j]);</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">		for (int j = 0; j &lt;= i; j++) {</span>
+<span class="fc" id="L169">			historicalSemesterDirectories.add(args[j]);</span>
 		}
 
 		// Get current semester's folder location
-<span class="fc" id="L174">		Path semesterFolder = Path.of(currentSemesterDirectory);</span>
+<span class="fc" id="L173">		Path semesterFolder = Path.of(currentSemesterDirectory);</span>
 
 		// Create a reader object to access the semester files
-<span class="fc" id="L177">		ReadSemesterEnrollmentData reader = new ReadSemesterEnrollmentData();</span>
+<span class="fc" id="L176">		ReadSemesterEnrollmentData reader = new ReadSemesterEnrollmentData();</span>
 
 		// Read enrollment snapshot files from the folder
 		// Each one has a list of course section and enrollment info for specific date
@@ -183,111 +182,111 @@ public class EnrollmentProjectionSystem {
 		// List&lt;List&lt;Section&gt;&gt; = A collection of all those snapshots
 		List&lt;List&lt;Section&gt;&gt; snapshots;
 		try {
-<span class="fc" id="L186">			snapshots = reader.readSemester(semesterFolder, cutoffDate);</span>
-<span class="fc" id="L187">		} catch (IOException e) {</span>
-<span class="fc" id="L188">			LOGGER.severe(e.getMessage());</span>
-<span class="fc" id="L189">			throw e;</span>
-<span class="fc" id="L190">		}</span>
+<span class="fc" id="L185">			snapshots = reader.readSemester(semesterFolder, cutoffDate);</span>
+<span class="fc" id="L186">		} catch (IOException e) {</span>
+<span class="fc" id="L187">			LOGGER.severe(e.getMessage());</span>
+<span class="fc" id="L188">			throw e;</span>
+<span class="fc" id="L189">		}</span>
 
 		// Display number of enrollment snapshots loaded
-<span class="fc" id="L193">		System.out.println(&quot;Current snapshots loaded: &quot; + snapshots.size());</span>
+<span class="fc" id="L192">		System.out.println(&quot;Current snapshots loaded: &quot; + snapshots.size());</span>
 
 		// Read the semester start and end date from the date file
-<span class="fc" id="L196">		List&lt;LocalDate&gt; dates = reader.readDates(semesterFolder);</span>
+<span class="fc" id="L195">		List&lt;LocalDate&gt; dates = reader.readDates(semesterFolder);</span>
 
 		// Create an enrollment window object to track enrollment period start/end date
-<span class="fc" id="L199">		EnrollmentWindow window = new EnrollmentWindow();</span>
+<span class="fc" id="L198">		EnrollmentWindow window = new EnrollmentWindow();</span>
 
 		// Set beginning and end of enrollment dates by retrieving dates from list
-<span class="fc" id="L202">		window.setStartDate(dates.get(0));</span>
-<span class="fc" id="L203">		window.setEndDate(dates.get(1));</span>
+<span class="fc" id="L201">		window.setStartDate(dates.get(0));</span>
+<span class="fc" id="L202">		window.setEndDate(dates.get(1));</span>
 
 		// Collect the dates of eligible snapshots for enrollment report
-<span class="fc" id="L206">		List&lt;LocalDate&gt; snapshotDates = collectSnapshotDates(reader, semesterFolder, window, cutoffDate);</span>
+<span class="fc" id="L205">		List&lt;LocalDate&gt; snapshotDates = collectSnapshotDates(reader, semesterFolder, window, cutoffDate);</span>
 
 		// Retrieve the latest current semester snapshot
-<span class="fc" id="L209">		LocalDate snapshotDate = snapshotDates.get(snapshotDates.size() - 1);</span>
+<span class="fc" id="L208">		LocalDate snapshotDate = snapshotDates.get(snapshotDates.size() - 1);</span>
 
-<span class="fc" id="L211">		List&lt;Section&gt; latestSnapshot = snapshots.get(snapshots.size() - 1);</span>
+<span class="fc" id="L210">		List&lt;Section&gt; latestSnapshot = snapshots.get(snapshots.size() - 1);</span>
 
 		// Store projected enrollment for each course
-<span class="fc" id="L214">		Map&lt;String, Double&gt; projections = new TreeMap&lt;&gt;();</span>
+<span class="fc" id="L213">		Map&lt;String, Double&gt; projections = new TreeMap&lt;&gt;();</span>
 
 		// Store historical data for the detailed report
-<span class="fc" id="L217">		List&lt;List&lt;Section&gt;&gt; historicalSnapshots = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L218">		List&lt;LocalDate&gt; historicalSnapshotDates = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L219">		EnrollmentWindow historicalWindow = new EnrollmentWindow();</span>
+<span class="fc" id="L216">		List&lt;List&lt;Section&gt;&gt; historicalSnapshots = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L217">		List&lt;LocalDate&gt; historicalSnapshotDates = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L218">		EnrollmentWindow historicalWindow = new EnrollmentWindow();</span>
 
 		// Loads historical semester enrollment data
-<span class="fc bfc" id="L222" title="All 2 branches covered.">		for (String historicalDirectory : historicalSemesterDirectories) {</span>
+<span class="fc bfc" id="L221" title="All 2 branches covered.">		for (String historicalDirectory : historicalSemesterDirectories) {</span>
 
 			// Finds the path of the historical directory
-<span class="fc" id="L225">			Path historicalFolder = Path.of(historicalDirectory);</span>
+<span class="fc" id="L224">			Path historicalFolder = Path.of(historicalDirectory);</span>
 
 			// Reads and stores the historical snapshots
-<span class="fc" id="L228">			historicalSnapshots = reader.readSemester(historicalFolder);</span>
+<span class="fc" id="L227">			historicalSnapshots = reader.readSemester(historicalFolder);</span>
 
 			// Reads and stores the historical window
-<span class="fc" id="L231">			historicalWindow = reader.readEnrollmentWindow(historicalFolder);</span>
+<span class="fc" id="L230">			historicalWindow = reader.readEnrollmentWindow(historicalFolder);</span>
 
 			// Collects the historical snapshot dates
-<span class="fc" id="L234">			historicalSnapshotDates = collectSnapshotDates(reader, historicalFolder, historicalWindow, null);</span>
+<span class="fc" id="L233">			historicalSnapshotDates = collectSnapshotDates(reader, historicalFolder, historicalWindow, null);</span>
 
 			// Calculate projected enrollment using historical data
-<span class="fc" id="L237">			projections = calculateCourseProjections(latestSnapshot, snapshotDate, historicalSnapshots,</span>
+<span class="fc" id="L236">			projections = calculateCourseProjections(latestSnapshot, snapshotDate, historicalSnapshots,</span>
 					historicalSnapshotDates, window, historicalWindow);
-<span class="fc" id="L239">		}</span>
+<span class="fc" id="L238">		}</span>
 
 		// Create object report to display info about enrollment progress
-<span class="fc" id="L242">		OutputSummaryReport report = new OutputSummaryReport();</span>
+<span class="fc" id="L241">		OutputSummaryReport report = new OutputSummaryReport();</span>
 
 		// Display how far along the enrollment period is based on snapshot
 		// date and enrollment window
-<span class="fc" id="L246">		report.displayEnrollmentProgress(window, snapshotDate);</span>
+<span class="fc" id="L245">		report.displayEnrollmentProgress(window, snapshotDate);</span>
 
 		// Display course enrollment from the latest loaded CSV
-<span class="fc" id="L249">		report.displayMultipleCourses(latestSnapshot, projections);</span>
+<span class="fc" id="L248">		report.displayMultipleCourses(latestSnapshot, projections);</span>
 
 		// Create detailed Excel enrollment report
-<span class="fc" id="L252">		OutputDetailedReport detailedReport = new OutputDetailedReport();</span>
+<span class="fc" id="L251">		OutputDetailedReport detailedReport = new OutputDetailedReport();</span>
 
-<span class="fc" id="L254">		try (Workbook workbook = detailedReport.createWorkbook()) {</span>
+<span class="fc" id="L253">		try (Workbook workbook = detailedReport.createWorkbook()) {</span>
 
-<span class="fc" id="L256">			detailedReport.addSnapshotHeaders(workbook, snapshotDates);</span>
+<span class="fc" id="L255">			detailedReport.addSnapshotHeaders(workbook, snapshotDates);</span>
 
-<span class="fc" id="L258">			detailedReport.addSectionEnrollmentHistory(workbook, snapshots);</span>
+<span class="fc" id="L257">			detailedReport.addSectionEnrollmentHistory(workbook, snapshots);</span>
 
-<span class="fc" id="L260">			double normalizedDate = window.getNormalizedEnrollmentDate(snapshotDate);</span>
+<span class="fc" id="L259">			double normalizedDate = window.getNormalizedEnrollmentDate(snapshotDate);</span>
 
-<span class="fc" id="L262">			Map&lt;String, Offering&gt; courses = Offering.groupOfferingByCourse(latestSnapshot);</span>
+<span class="fc" id="L261">			Map&lt;String, Offering&gt; courses = Offering.groupOfferingByCourse(latestSnapshot);</span>
 
-<span class="fc bfc" id="L264" title="All 2 branches covered.">			for (Map.Entry&lt;String, Offering&gt; entry : courses.entrySet()) {</span>
+<span class="fc bfc" id="L263" title="All 2 branches covered.">			for (Map.Entry&lt;String, Offering&gt; entry : courses.entrySet()) {</span>
 
-<span class="fc" id="L266">				String courseName = entry.getKey();</span>
+<span class="fc" id="L265">				String courseName = entry.getKey();</span>
 
-<span class="fc" id="L268">				double currentEnrollment = entry.getValue().getTotalEnrollment();</span>
+<span class="fc" id="L267">				double currentEnrollment = entry.getValue().getTotalEnrollment();</span>
 
-<span class="fc" id="L270">				double projectedEnrollment = projections.getOrDefault(courseName, currentEnrollment);</span>
+<span class="fc" id="L269">				double projectedEnrollment = projections.getOrDefault(courseName, currentEnrollment);</span>
 
 				// Create current enrollment data.
-<span class="fc" id="L273">				detailedReport.createCourseEnrollmentHistory(workbook, snapshots, snapshotDates, courseName, window);</span>
+<span class="fc" id="L272">				detailedReport.createCourseEnrollmentHistory(workbook, snapshots, snapshotDates, courseName, window);</span>
 
 				// Create current enrollment chart.
-<span class="fc" id="L276">				detailedReport.createCurrentEnrollmentChart(workbook, courseName);</span>
+<span class="fc" id="L275">				detailedReport.createCurrentEnrollmentChart(workbook, courseName);</span>
 
 				// Add historical enrollment data.
-<span class="fc" id="L279">				detailedReport.addHistoricalEnrollmentSeries(workbook, historicalSnapshots, historicalSnapshotDates,</span>
+<span class="fc" id="L278">				detailedReport.addHistoricalEnrollmentSeries(workbook, historicalSnapshots, historicalSnapshotDates,</span>
 						courseName, historicalWindow);
 
 				// Add projected enrollment line.
-<span class="fc" id="L283">				detailedReport.addProjectedEnrollmentSeries(workbook, courseName, normalizedDate, currentEnrollment,</span>
+<span class="fc" id="L282">				detailedReport.addProjectedEnrollmentSeries(workbook, courseName, normalizedDate, currentEnrollment,</span>
 						projectedEnrollment);
-<span class="fc" id="L285">			}</span>
+<span class="fc" id="L284">			}</span>
 
 			// Save the completed workbook.
-<span class="fc" id="L288">			detailedReport.saveWorkbook(workbook, Path.of(reportPath));</span>
+<span class="fc" id="L287">			detailedReport.saveWorkbook(workbook, Path.of(reportPath));</span>
 		}
-<span class="fc" id="L290">	}</span>
+<span class="fc" id="L289">	}</span>
 
 	/**
 	 * Collect eligible snapshot dates for enrollment report.
@@ -302,28 +301,28 @@ public class EnrollmentProjectionSystem {
 
 	private static List&lt;LocalDate&gt; collectSnapshotDates(ReadSemesterEnrollmentData reader, Path semesterFolder,
 			EnrollmentWindow window, LocalDate cutoffDate) throws IOException {
-<span class="fc" id="L305">		List&lt;LocalDate&gt; snapshotDates = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L306">		boolean foundAfterEndDate = false;</span>
-<span class="fc bfc" id="L307" title="All 2 branches covered.">		for (Path file : reader.locateEnrollmentSnapshots(semesterFolder)) {</span>
-<span class="fc" id="L308">			String fileName = file.getFileName().toString();</span>
-<span class="fc" id="L309">			String dateString = fileName.replace(&quot;.csv&quot;, &quot;&quot;);</span>
-<span class="fc" id="L310">			LocalDate date = LocalDate.parse(dateString);</span>
+<span class="fc" id="L304">		List&lt;LocalDate&gt; snapshotDates = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L305">		boolean foundAfterEndDate = false;</span>
+<span class="fc bfc" id="L306" title="All 2 branches covered.">		for (Path file : reader.locateEnrollmentSnapshots(semesterFolder)) {</span>
+<span class="fc" id="L307">			String fileName = file.getFileName().toString();</span>
+<span class="fc" id="L308">			String dateString = fileName.replace(&quot;.csv&quot;, &quot;&quot;);</span>
+<span class="fc" id="L309">			LocalDate date = LocalDate.parse(dateString);</span>
 
-<span class="fc bfc" id="L312" title="All 4 branches covered.">			if (cutoffDate != null &amp;&amp; date.isAfter(cutoffDate)) {</span>
-<span class="fc" id="L313">				continue;</span>
+<span class="fc bfc" id="L311" title="All 4 branches covered.">			if (cutoffDate != null &amp;&amp; date.isAfter(cutoffDate)) {</span>
+<span class="fc" id="L312">				continue;</span>
 			}
-<span class="pc bpc" id="L315" title="1 of 2 branches missed.">			if (date.isBefore(window.getStartDate())) {</span>
-<span class="nc" id="L316">				continue;</span>
+<span class="pc bpc" id="L314" title="1 of 2 branches missed.">			if (date.isBefore(window.getStartDate())) {</span>
+<span class="nc" id="L315">				continue;</span>
 			}
-<span class="pc bpc" id="L318" title="1 of 2 branches missed.">			if (date.isAfter(window.getEndDate())) {</span>
-<span class="nc bnc" id="L319" title="All 2 branches missed.">				if (foundAfterEndDate) {</span>
-<span class="nc" id="L320">					continue;</span>
+<span class="pc bpc" id="L317" title="1 of 2 branches missed.">			if (date.isAfter(window.getEndDate())) {</span>
+<span class="nc bnc" id="L318" title="All 2 branches missed.">				if (foundAfterEndDate) {</span>
+<span class="nc" id="L319">					continue;</span>
 				}
-<span class="nc" id="L322">				foundAfterEndDate = true;</span>
+<span class="nc" id="L321">				foundAfterEndDate = true;</span>
 			}
-<span class="fc" id="L324">			snapshotDates.add(date);</span>
-<span class="fc" id="L325">		}</span>
-<span class="fc" id="L326">		return snapshotDates;</span>
+<span class="fc" id="L323">			snapshotDates.add(date);</span>
+<span class="fc" id="L324">		}</span>
+<span class="fc" id="L325">		return snapshotDates;</span>
 	}
 
 	/**
@@ -336,26 +335,26 @@ public class EnrollmentProjectionSystem {
 	 */
 	private static void validateInput(String[] args) throws IOException {
 		// Need at least: 1 historical + 1 current + 1 report = 3
-<span class="fc bfc" id="L339" title="All 2 branches covered.">		if (args.length &lt; 3) {</span>
-<span class="fc" id="L340">			throw new IOException(&quot;Too few arguments. Minimum 3: &lt;histDir&gt; &lt;currDir&gt; &lt;reportPath&gt;&quot;);</span>
+<span class="fc bfc" id="L338" title="All 2 branches covered.">		if (args.length &lt; 3) {</span>
+<span class="fc" id="L339">			throw new IOException(&quot;Too few arguments. Minimum 3: &lt;histDir&gt; &lt;currDir&gt; &lt;reportPath&gt;&quot;);</span>
 		}
 
 		// Validate cut off date and set up index for historical data.
-<span class="pc bpc" id="L344" title="1 of 4 branches missed.">		boolean hasDate = (args.length &gt;= 4) &amp;&amp; (tryParseDate(args[args.length - 1]) != null);</span>
-<span class="fc bfc" id="L345" title="All 2 branches covered.">		int historicalEndDateIndex = args.length - 3 - (hasDate ? 1 : 0); // index of last possible historical dir</span>
+<span class="pc bpc" id="L343" title="1 of 4 branches missed.">		boolean hasDate = (args.length &gt;= 4) &amp;&amp; (tryParseDate(args[args.length - 1]) != null);</span>
+<span class="fc bfc" id="L344" title="All 2 branches covered.">		int historicalEndDateIndex = args.length - 3 - (hasDate ? 1 : 0); // index of last possible historical dir</span>
 
-<span class="fc bfc" id="L347" title="All 2 branches covered.">		for (int i = 0; i &lt;= historicalEndDateIndex; i++) {</span>
-<span class="fc" id="L348">			validateSemesterDirectory(args[i]);</span>
+<span class="fc bfc" id="L346" title="All 2 branches covered.">		for (int i = 0; i &lt;= historicalEndDateIndex; i++) {</span>
+<span class="fc" id="L347">			validateSemesterDirectory(args[i]);</span>
 		}
 
 		// Validate curr dir
-<span class="fc" id="L352">		validateSemesterDirectory(args[historicalEndDateIndex + 1]);</span>
+<span class="fc" id="L351">		validateSemesterDirectory(args[historicalEndDateIndex + 1]);</span>
 
 		// Validate that report path is .xlsx
-<span class="fc bfc" id="L355" title="All 2 branches covered.">		if (!args[historicalEndDateIndex + 2].endsWith(&quot;.xlsx&quot;)) {</span>
-<span class="fc" id="L356">			throw new IOException(&quot;Report file must end in .xlsx: &quot; + args[historicalEndDateIndex + 2]);</span>
+<span class="fc bfc" id="L354" title="All 2 branches covered.">		if (!args[historicalEndDateIndex + 2].endsWith(&quot;.xlsx&quot;)) {</span>
+<span class="fc" id="L355">			throw new IOException(&quot;Report file must end in .xlsx: &quot; + args[historicalEndDateIndex + 2]);</span>
 		}
-<span class="fc" id="L358">	}</span>
+<span class="fc" id="L357">	}</span>
 
 	/**
 	 * Validates that a semester directory exists and has a dates.txt file.
@@ -366,14 +365,14 @@ public class EnrollmentProjectionSystem {
 	 */
 
 	private static void validateSemesterDirectory(String directory) throws IOException {
-<span class="fc" id="L369">		Path p = Paths.get(directory);</span>
-<span class="fc bfc" id="L370" title="All 2 branches covered.">		if (!Files.isDirectory(p)) {</span>
-<span class="fc" id="L371">			throw new IOException(&quot;Not a valid directory: &quot; + p.toString());</span>
+<span class="fc" id="L368">		Path p = Paths.get(directory);</span>
+<span class="fc bfc" id="L369" title="All 2 branches covered.">		if (!Files.isDirectory(p)) {</span>
+<span class="fc" id="L370">			throw new IOException(&quot;Not a valid directory: &quot; + p.toString());</span>
 		}
-<span class="fc bfc" id="L373" title="All 2 branches covered.">		if (!Files.isRegularFile(p.resolve(&quot;dates.txt&quot;))) {</span>
-<span class="fc" id="L374">			throw new IOException(&quot;Missing dates.txt in directory: &quot; + p.toString());</span>
+<span class="fc bfc" id="L372" title="All 2 branches covered.">		if (!Files.isRegularFile(p.resolve(&quot;dates.txt&quot;))) {</span>
+<span class="fc" id="L373">			throw new IOException(&quot;Missing dates.txt in directory: &quot; + p.toString());</span>
 		}
-<span class="fc" id="L376">	}</span>
+<span class="fc" id="L375">	}</span>
 
 	/**
 	 * Parses date (mainly used for cutoff date arg) from the command-line.
@@ -385,16 +384,16 @@ public class EnrollmentProjectionSystem {
 	 */
 	private static LocalDate tryParseDate(String d) {
 		// Checks if the string is not a path
-<span class="pc bpc" id="L388" title="1 of 4 branches missed.">		if (!d.contains(&quot;/&quot;) &amp;&amp; !d.contains(&quot;\\&quot;)) {</span>
+<span class="pc bpc" id="L387" title="1 of 4 branches missed.">		if (!d.contains(&quot;/&quot;) &amp;&amp; !d.contains(&quot;\\&quot;)) {</span>
 			try {
 				// Ensures YYYY-MM-DD format
-<span class="fc" id="L391">				return LocalDate.parse(d, DateTimeFormatter.ISO_LOCAL_DATE);</span>
-<span class="nc" id="L392">			} catch (DateTimeParseException e) {</span>
-<span class="nc" id="L393">				LOGGER.severe(&quot;Invalid cutoff date (use YYYY-MM-DD)&quot;);</span>
-<span class="nc" id="L394">				throw e;</span>
+<span class="fc" id="L390">				return LocalDate.parse(d, DateTimeFormatter.ISO_LOCAL_DATE);</span>
+<span class="nc" id="L391">			} catch (DateTimeParseException e) {</span>
+<span class="nc" id="L392">				LOGGER.severe(&quot;Invalid cutoff date (use YYYY-MM-DD)&quot;);</span>
+<span class="nc" id="L393">				throw e;</span>
 			}
 		}
-<span class="fc" id="L397">		return null;</span>
+<span class="fc" id="L396">		return null;</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
