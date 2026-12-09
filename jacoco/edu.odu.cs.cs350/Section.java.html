@@ -46,45 +46,46 @@ public class Section {
 	private String link;
 
 	/**
-	 * Default constructor for the Section class.
-	 * Initializes courseName, CRN, and Subject to empty strings.
+	 * Default constructor for the Section class. Initializes courseName, CRN, and
+	 * Subject to empty strings.
 	 */
 	public Section() {
 <span class="fc" id="L53">		this(&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, 0, 0, &quot;&quot;);</span>
 <span class="fc" id="L54">	}</span>
 
 	/**
-	 * Constructor for the Section class.
-	 * Initializes courseName to the provided value and sets CRN 
-	 * and Subject to empty strings.
+	 * Constructor for the Section class. Initializes courseName to the provided
+	 * value and sets CRN and Subject to empty strings.
 	 * 
 	 * @param courseName the name of the course
 	 */
 	public Section(String courseName) {
-<span class="fc" id="L64">		this(courseName, &quot;&quot;, &quot;&quot;, &quot;&quot;, 0, 0, &quot;&quot;);</span>
-<span class="fc" id="L65">	}</span>
+<span class="fc" id="L63">		this(courseName, &quot;&quot;, &quot;&quot;, &quot;&quot;, 0, 0, &quot;&quot;);</span>
+<span class="fc" id="L64">	}</span>
 
 	/**
-	 * Constructor for the Section class.
-	 * Initializes courseName, CRN, and Subject to the provided values.
+	 * Constructor for the Section class. Initializes courseName, CRN, and Subject
+	 * to the provided values.
 	 * 
-	 * @param courseName the name of the course
-	 * @param CRN the CRN of the section
-	 * @param subject the subject of the section
-	 * @param campus the campus of the section
-	 * @param capacity the capacity of the section
-	 * @param currentEnrollment the number of students currently enrolled in the section
-	 * @param crossList the cross-list section #
+	 * @param courseName        the name of the course
+	 * @param CRN               the CRN of the section
+	 * @param subject           the subject of the section
+	 * @param campus            the campus of the section
+	 * @param capacity          the capacity of the section
+	 * @param currentEnrollment the number of students currently enrolled in the
+	 *                          section
+	 * @param crossList         the cross-list section #
 	 */
-<span class="fc" id="L79">	public Section(String courseName, String CRN, String subject, String campus, int capacity, int currentEnrollment, String crossList) {</span>
-<span class="fc" id="L80">		this.courseName = courseName;</span>
-<span class="fc" id="L81">		this.CRN = CRN;</span>
-<span class="fc" id="L82">		this.subject = subject;</span>
-<span class="fc" id="L83">		this.campus = campus;</span>
-<span class="fc" id="L84">		this.capacity = capacity;</span>
-<span class="fc" id="L85">		this.currentEnrollment = currentEnrollment;</span>
-<span class="fc" id="L86">		this.crossList = crossList;</span>
-<span class="fc" id="L87">	}</span>
+	public Section(String courseName, String CRN, String subject, String campus, int capacity, int currentEnrollment,
+<span class="fc" id="L80">			String crossList) {</span>
+<span class="fc" id="L81">		this.courseName = courseName;</span>
+<span class="fc" id="L82">		this.CRN = CRN;</span>
+<span class="fc" id="L83">		this.subject = subject;</span>
+<span class="fc" id="L84">		this.campus = campus;</span>
+<span class="fc" id="L85">		this.capacity = capacity;</span>
+<span class="fc" id="L86">		this.currentEnrollment = currentEnrollment;</span>
+<span class="fc" id="L87">		this.crossList = crossList;</span>
+<span class="fc" id="L88">	}</span>
 
 	/**
 	 * Sets the name of the course.
@@ -92,79 +93,88 @@ public class Section {
 	 * @param courseName the name of the course
 	 */
 	public void setCourseName(String courseName) {
-<span class="fc" id="L95">		this.courseName = courseName;</span>
-<span class="fc" id="L96">	}</span>
+<span class="fc" id="L96">		this.courseName = courseName;</span>
+<span class="fc" id="L97">	}</span>
 
 	/**
 	 * Gets the name of the course.
+	 * 
 	 * @return the name of the course
 	 */
 	public String getCourseName() {
-<span class="fc" id="L103">		return courseName;</span>
+<span class="fc" id="L105">		return courseName;</span>
 	}
 
 	/**
 	 * Sets the subject of the section.
+	 * 
 	 * @param subject the subject of the section
 	 */
 	public void setSubject(String subject) {
-<span class="fc" id="L111">		this.subject = subject;</span>
-<span class="fc" id="L112">	}</span>
+<span class="fc" id="L114">		this.subject = subject;</span>
+<span class="fc" id="L115">	}</span>
 
 	/**
 	 * Gets the subject of the section.
+	 * 
 	 * @return the subject of the section
 	 */
 	public String getSubject() {
-<span class="fc" id="L119">		return subject;</span>
+<span class="fc" id="L123">		return subject;</span>
 	}
 
 	/**
 	 * Sets the CRN of the section.
+	 * 
 	 * @param CRN the CRN of the section
 	 */
 	public void setCRN(String CRN) {
-<span class="fc" id="L127">		this.CRN = CRN;</span>
-<span class="fc" id="L128">	}</span>
+<span class="fc" id="L132">		this.CRN = CRN;</span>
+<span class="fc" id="L133">	}</span>
 
 	/**
 	 * Gets the CRN of the section.
+	 * 
 	 * @return the CRN of the section
 	 */
 	public String getCRN() {
-<span class="fc" id="L135">		return CRN;</span>
+<span class="fc" id="L141">		return CRN;</span>
 	}
-	
+
 	/**
 	 * Sets the campus of the section.
+	 * 
 	 * @param campus the campus of the section
 	 */
 	public void setCampus(String campus) {
-<span class="fc" id="L143">		this.campus = campus;	</span>
-<span class="fc" id="L144">	}</span>
+<span class="fc" id="L150">		this.campus = campus;</span>
+<span class="fc" id="L151">	}</span>
 
 	/**
 	 * Gets the campus of the section.
+	 * 
 	 * @return the campus of the section
 	 */
 	public String getCampus() {
-<span class="fc" id="L151">		return campus;</span>
+<span class="fc" id="L159">		return campus;</span>
 	}
 
 	/**
 	 * Sets the capacity of the section.
+	 * 
 	 * @param capacity the capacity of the section
 	 */
 	public void setCapacity(int capacity) {
-<span class="fc" id="L159">		this.capacity = capacity;</span>
-<span class="fc" id="L160">	}</span>
+<span class="fc" id="L168">		this.capacity = capacity;</span>
+<span class="fc" id="L169">	}</span>
 
 	/**
 	 * Gets the capacity of the section.
+	 * 
 	 * @return the capacity of the section
 	 */
 	public int getCapacity() {
-<span class="fc" id="L167">		return capacity;</span>
+<span class="fc" id="L177">		return capacity;</span>
 	}
 
 	/**
@@ -173,33 +183,34 @@ public class Section {
 	 * @param overallCapacity the overall offering capacity
 	 */
 	public void setOverallCapacity(int overallCapacity) {
-<span class="fc" id="L176">		this.overallCapacity = overallCapacity;</span>
-<span class="fc" id="L177">	}</span>
+<span class="fc" id="L186">		this.overallCapacity = overallCapacity;</span>
+<span class="fc" id="L187">	}</span>
 
 	/**
- 	*Gets the overall capacity of the offering associated with this section. 
-	*
- 	* @return the overall offering capacity
- 	*/
+	 * Gets the overall capacity of the offering associated with this section.
+	 *
+	 * @return the overall offering capacity
+	 */
 	public int getOverallCapacity() {
-<span class="fc" id="L185">		return overallCapacity;</span>
+<span class="fc" id="L195">		return overallCapacity;</span>
 	}
-
 
 	/**
 	 * Sets the number of students currently enrolled in the section.
+	 * 
 	 * @param currentEnrollment the number of students currently enrolled
 	 */
 	public void setCurrentEnrollment(int currentEnrollment) {
-<span class="fc" id="L194">		this.currentEnrollment = currentEnrollment;</span>
-<span class="fc" id="L195">	}</span>
+<span class="fc" id="L204">		this.currentEnrollment = currentEnrollment;</span>
+<span class="fc" id="L205">	}</span>
 
 	/**
 	 * Gets the number of students currently enrolled in the section.
+	 * 
 	 * @return the number of students currently enrolled
 	 */
 	public int getCurrentEnrollment() {
-<span class="fc" id="L202">		return currentEnrollment;</span>
+<span class="fc" id="L213">		return currentEnrollment;</span>
 	}
 
 	/**
@@ -208,8 +219,8 @@ public class Section {
 	 * @param overallEnrollment the overall offering enrollment
 	 */
 	public void setOverallEnrollment(int overallEnrollment) {
-<span class="fc" id="L211">		this.overallEnrollment = overallEnrollment;</span>
-<span class="fc" id="L212">	}</span>
+<span class="fc" id="L222">		this.overallEnrollment = overallEnrollment;</span>
+<span class="fc" id="L223">	}</span>
 
 	/**
 	 * Gets the overall enrollment of the offering associated with this section.
@@ -217,23 +228,25 @@ public class Section {
 	 * @return the overall offering enrollment
 	 */
 	public int getOverallEnrollment() {
-<span class="fc" id="L220">		return overallEnrollment;</span>
+<span class="fc" id="L231">		return overallEnrollment;</span>
 	}
 
 	/**
 	 * Sets the cross-list section number.
+	 * 
 	 * @param crossList the cross-list section number
 	 */
 	public void setCrossList(String crossList) {
-<span class="fc" id="L228">		this.crossList = crossList;</span>
-<span class="fc" id="L229">	}</span>
+<span class="fc" id="L240">		this.crossList = crossList;</span>
+<span class="fc" id="L241">	}</span>
 
 	/**
 	 * Gets the cross-list section number.
+	 * 
 	 * @return the cross-list section number
 	 */
 	public String getCrossList() {
-<span class="fc" id="L236">		return crossList;</span>
+<span class="fc" id="L249">		return crossList;</span>
 	}
 
 	/**
@@ -242,8 +255,8 @@ public class Section {
 	 * @param link the section's LINK identifier
 	 */
 	public void setLink(String link) {
-<span class="fc" id="L245">		this.link = link;</span>
-<span class="fc" id="L246">	}</span>
+<span class="fc" id="L258">		this.link = link;</span>
+<span class="fc" id="L259">	}</span>
 
 	/**
 	 * Gets the LINK identifier for this section.
@@ -251,47 +264,43 @@ public class Section {
 	 * @return the section's LINK identifier
 	 */
 	public String getLink() {
-<span class="fc" id="L254">		return link;</span>
+<span class="fc" id="L267">		return link;</span>
 	}
 
 	/**
- 	 * Determines whether this section is a lecture based 
-	 * on its LINK identifier.
- 	 *
- 	 * @return true if the LINK identifier ends in 1, false otherwise
+	 * Determines whether this section is a lecture based on its LINK identifier.
+	 *
+	 * @return true if the LINK identifier ends in 1, false otherwise
 	 */
 	public boolean isLecture() {
-<span class="fc bfc" id="L264" title="All 4 branches covered.">    	return link != null &amp;&amp; link.endsWith(&quot;1&quot;);</span>
+<span class="fc bfc" id="L276" title="All 4 branches covered.">		return link != null &amp;&amp; link.endsWith(&quot;1&quot;);</span>
 	}
 
 	/**
- 	 * Determines whether this section is a recitation based 
-	 * on its LINK identifier.
- 	 *
- 	 * @return true if the LINK identifier ends in 2, false otherwise
+	 * Determines whether this section is a recitation based on its LINK identifier.
+	 *
+	 * @return true if the LINK identifier ends in 2, false otherwise
 	 */
 	public boolean isRecitation() {
-<span class="fc bfc" id="L274" title="All 4 branches covered.">    	return link != null &amp;&amp; link.endsWith(&quot;2&quot;);</span>
+<span class="fc bfc" id="L285" title="All 4 branches covered.">		return link != null &amp;&amp; link.endsWith(&quot;2&quot;);</span>
 	}
 
 	/**
- 	 * Determines whether this section is a lab based 
-	 * on its LINK identifier.
- 	 *
- 	 * @return true if the LINK identifier ends in 3, false otherwise
+	 * Determines whether this section is a lab based on its LINK identifier.
+	 *
+	 * @return true if the LINK identifier ends in 3, false otherwise
 	 */
 	public boolean isLab() {
-<span class="fc bfc" id="L284" title="All 4 branches covered.">    	return link != null &amp;&amp; link.endsWith(&quot;3&quot;);</span>
+<span class="fc bfc" id="L294" title="All 4 branches covered.">		return link != null &amp;&amp; link.endsWith(&quot;3&quot;);</span>
 	}
 
 	/**
 	 * Determines whether this section has a LINK identifier.
 	 * 
-	 * @return true if the LINK identifier is not null or blank,
-	 * false otherwise.
+	 * @return true if the LINK identifier is not null or blank, false otherwise.
 	 */
 	public boolean hasLink() {
-<span class="fc bfc" id="L294" title="All 4 branches covered.">		return link != null &amp;&amp; !link.isBlank();</span>
+<span class="fc bfc" id="L303" title="All 4 branches covered.">		return link != null &amp;&amp; !link.isBlank();</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

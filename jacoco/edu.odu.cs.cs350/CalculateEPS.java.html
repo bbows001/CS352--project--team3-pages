@@ -129,28 +129,24 @@ public class CalculateEPS {
 	 * @param historicalEnrollments corresponding enrollment values
 	 * @param historicalFinal       enrollment at the historical add deadline
 	 * @param currentWindow         current enrollment window
-	 * @param historicalWindow		historical enrollment window
+	 * @param historicalWindow      historical enrollment window
 	 * @return projected enrollment at the add deadline
 	 */
-	public double projectEnrollment(double currentEnrollment,
-			LocalDate currentSnapshotDate,
-			List&lt;LocalDate&gt; historicalDates,
-			List&lt;Double&gt; historicalEnrollments,
-			double historicalFinal,
-			EnrollmentWindow currentWindow, 
-			EnrollmentWindow historicalWindow) {
+	public double projectEnrollment(double currentEnrollment, LocalDate currentSnapshotDate,
+			List&lt;LocalDate&gt; historicalDates, List&lt;Double&gt; historicalEnrollments, double historicalFinal,
+			EnrollmentWindow currentWindow, EnrollmentWindow historicalWindow) {
 
-<span class="fc" id="L143">		double dPrime = currentWindow.getElapsedEnrollmentPercent(currentSnapshotDate) / 100.0;</span>
+<span class="fc" id="L139">		double dPrime = currentWindow.getElapsedEnrollmentPercent(currentSnapshotDate) / 100.0;</span>
 
-<span class="fc" id="L145">		List&lt;double[]&gt; hMapped = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L146" title="All 2 branches covered.">		for (int i = 0; i &lt; historicalDates.size(); i++) {</span>
-<span class="fc" id="L147">			double d = historicalWindow.getElapsedEnrollmentPercent(historicalDates.get(i)) / 100.0;</span>
-<span class="fc" id="L148">			hMapped.add(new double[] { d, historicalEnrollments.get(i) });</span>
+<span class="fc" id="L141">		List&lt;double[]&gt; hMapped = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">		for (int i = 0; i &lt; historicalDates.size(); i++) {</span>
+<span class="fc" id="L143">			double d = historicalWindow.getElapsedEnrollmentPercent(historicalDates.get(i)) / 100.0;</span>
+<span class="fc" id="L144">			hMapped.add(new double[] { d, historicalEnrollments.get(i) });</span>
 		}
-<span class="fc" id="L150">		hMapped.sort(Comparator.comparingDouble(a -&gt; a[0]));</span>
+<span class="fc" id="L146">		hMapped.sort(Comparator.comparingDouble(a -&gt; a[0]));</span>
 
-<span class="fc" id="L152">		double hDPrime = interpolateH(hMapped, dPrime);</span>
-<span class="fc" id="L153">		return calculateProjectedEnrollment(currentEnrollment, hDPrime, historicalFinal);</span>
+<span class="fc" id="L148">		double hDPrime = interpolateH(hMapped, dPrime);</span>
+<span class="fc" id="L149">		return calculateProjectedEnrollment(currentEnrollment, hDPrime, historicalFinal);</span>
 	}
 
 	/**
@@ -163,24 +159,23 @@ public class CalculateEPS {
 	 * @param historicalFinalEnrollment the final historical enrollment for the
 	 *                                  semester
 	 * @return projected final enrollment
-	 * @throws IllegalArgumentException if any enrollment is negative or if historical enrollment equals zero
+	 * @throws IllegalArgumentException if any enrollment is negative or if
+	 *                                  historical enrollment equals zero
 	 */
 
 	public double calculateProjectedEnrollment(double currentEnrollment, double historicalEnrollment,
 			double historicalFinalEnrollment) {
-		
-		//Checks if current, historical, or historical final enrollment is negative
-<span class="fc bfc" id="L173" title="All 6 branches covered.">		if (currentEnrollment &lt; 0 || historicalEnrollment &lt; 0 || historicalFinalEnrollment &lt; 0) {</span>
-<span class="fc" id="L174">		    throw new IllegalArgumentException(</span>
-		            &quot;Enrollment cannot be negative.&quot;);
+
+		// Checks if current, historical, or historical final enrollment is negative
+<span class="fc bfc" id="L170" title="All 6 branches covered.">		if (currentEnrollment &lt; 0 || historicalEnrollment &lt; 0 || historicalFinalEnrollment &lt; 0) {</span>
+<span class="fc" id="L171">			throw new IllegalArgumentException(&quot;Enrollment cannot be negative.&quot;);</span>
 		}
-		
+
 		// Avoid division by zero
-<span class="fc bfc" id="L179" title="All 2 branches covered.">		if (historicalEnrollment == 0) {</span>
-<span class="fc" id="L180">			throw new IllegalArgumentException(</span>
-					&quot;Historical enrollment at d' is zero; cannot compute ratio.&quot;);
+<span class="fc bfc" id="L175" title="All 2 branches covered.">		if (historicalEnrollment == 0) {</span>
+<span class="fc" id="L176">			throw new IllegalArgumentException(&quot;Historical enrollment at d' is zero; cannot compute ratio.&quot;);</span>
 		}
-<span class="fc" id="L183">		return (currentEnrollment / historicalEnrollment) * historicalFinalEnrollment;</span>
+<span class="fc" id="L178">		return (currentEnrollment / historicalEnrollment) * historicalFinalEnrollment;</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

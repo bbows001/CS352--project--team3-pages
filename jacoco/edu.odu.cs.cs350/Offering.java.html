@@ -13,256 +13,255 @@ import java.util.logging.Logger;
  */
 public class Offering {
 
-        /** Logger used for error and warning messages in this class. */
-<span class="fc" id="L17">        private static final Logger LOGGER = Logger.getLogger(Offering.class.getName());</span>
+	/** Logger used for error and warning messages in this class. */
+<span class="fc" id="L17">	private static final Logger LOGGER = Logger.getLogger(Offering.class.getName());</span>
 
-        /** Instructor assigned to the offering. */
-        private String instructor;
-        /** Sections within the offering. */
-        private List&lt;Section&gt; sections;
-        /** Term associated with the offering. */
-        private int term;
+	/** Instructor assigned to the offering. */
+	private String instructor;
+	/** Sections within the offering. */
+	private List&lt;Section&gt; sections;
+	/** Term associated with the offering. */
+	private int term;
 
-        /**
-         * Default constructor for the Offering class.
-         * Initializes instructor to an empty string.
-         * Default term is Fall (10).
-         */
-<span class="fc" id="L31">        public Offering() {</span>
-<span class="fc" id="L32">                this.instructor = &quot;&quot;;</span>
-<span class="fc" id="L33">                this.term = 10; // Default term is Fall (10). Other options are Spring (20) or Summer (30).</span>
-<span class="fc" id="L34">                this.sections = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L35">        }</span>
+	/**
+	 * Default constructor for the Offering class. Initializes instructor to an
+	 * empty string. Default term is Fall (10).
+	 */
+<span class="fc" id="L30">	public Offering() {</span>
+<span class="fc" id="L31">		this.instructor = &quot;&quot;;</span>
+<span class="fc" id="L32">		this.term = 10; // Default term is Fall (10). Other options are Spring (20) or Summer (30).</span>
+<span class="fc" id="L33">		this.sections = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L34">	}</span>
 
-        /**
-         * Constructor for the Offering class.
-         * Initializes instructor to the provided value.
-         * 
-         * @param instructor the name of the instructor
-         */
-<span class="fc" id="L43">        public Offering(String instructor) {</span>
-<span class="fc" id="L44">                this.instructor = instructor;</span>
-<span class="fc" id="L45">                this.term = 10;</span>
-<span class="fc" id="L46">                this.sections = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L47">        }</span>
+	/**
+	 * Constructor for the Offering class. Initializes instructor to the provided
+	 * value.
+	 * 
+	 * @param instructor the name of the instructor
+	 */
+<span class="fc" id="L42">	public Offering(String instructor) {</span>
+<span class="fc" id="L43">		this.instructor = instructor;</span>
+<span class="fc" id="L44">		this.term = 10;</span>
+<span class="fc" id="L45">		this.sections = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L46">	}</span>
 
-        /**
-         * Constructor for the Offering class.
-         * Initializes instructor to the provided value.
-         * 
-         * @param instructor the name of the instructor
-         * @param term       the name of the term of the offering
-         */
-<span class="fc" id="L56">        public Offering(String instructor, int term) {</span>
-<span class="fc" id="L57">                this.instructor = instructor;</span>
-<span class="fc" id="L58">                setTerm(term);</span>
-<span class="fc" id="L59">                this.sections = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L60">        }</span>
+	/**
+	 * Constructor for the Offering class. Initializes instructor to the provided
+	 * value.
+	 * 
+	 * @param instructor the name of the instructor
+	 * @param term       the name of the term of the offering
+	 */
+<span class="fc" id="L55">	public Offering(String instructor, int term) {</span>
+<span class="fc" id="L56">		this.instructor = instructor;</span>
+<span class="fc" id="L57">		setTerm(term);</span>
+<span class="fc" id="L58">		this.sections = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L59">	}</span>
 
-        /**
-         * Constructor for the Offering class.
-         * Initializes instructor to the provided value.
-         * 
-         * @param instructor the name of the instructor
-         * @param term       the name of the term of the offering
-         * @param sections   the list of sections in the offering
-         */
-<span class="fc" id="L70">        public Offering(String instructor, int term, List&lt;Section&gt; sections) {</span>
-<span class="fc" id="L71">                this.instructor = instructor;</span>
-<span class="fc" id="L72">                this.term = term;</span>
-<span class="fc" id="L73">                this.sections = new ArrayList&lt;&gt;(sections);</span>
-<span class="fc" id="L74">        }</span>
+	/**
+	 * Constructor for the Offering class. Initializes instructor to the provided
+	 * value.
+	 * 
+	 * @param instructor the name of the instructor
+	 * @param term       the name of the term of the offering
+	 * @param sections   the list of sections in the offering
+	 */
+<span class="fc" id="L69">	public Offering(String instructor, int term, List&lt;Section&gt; sections) {</span>
+<span class="fc" id="L70">		this.instructor = instructor;</span>
+<span class="fc" id="L71">		this.term = term;</span>
+<span class="fc" id="L72">		this.sections = new ArrayList&lt;&gt;(sections);</span>
+<span class="fc" id="L73">	}</span>
 
-        // Setters and Getters
-        /**
-         * Sets the instructor for the offering.
-         * 
-         * @param instructor the instructor to set
-         */
-        public void setInstructor(String instructor) {
-<span class="fc" id="L83">                this.instructor = instructor;</span>
-<span class="fc" id="L84">        }</span>
+	// Setters and Getters
+	/**
+	 * Sets the instructor for the offering.
+	 * 
+	 * @param instructor the instructor to set
+	 */
+	public void setInstructor(String instructor) {
+<span class="fc" id="L82">		this.instructor = instructor;</span>
+<span class="fc" id="L83">	}</span>
 
-        /**
-         * Gets the instructor for the offering.
-         * 
-         * @return the instructor
-         */
-        public String getInstructor() {
-<span class="fc" id="L92">                return instructor;</span>
-        }
+	/**
+	 * Gets the instructor for the offering.
+	 * 
+	 * @return the instructor
+	 */
+	public String getInstructor() {
+<span class="fc" id="L91">		return instructor;</span>
+	}
 
-        /**
-         * Sets the term for the offering and validates its inputs.
-         * 
-         * @param term the name of the term of the offering
-         */
-        public void setTerm(int term) {
-<span class="fc bfc" id="L101" title="All 6 branches covered.">                if (term != 10 &amp;&amp; term != 20 &amp;&amp; term != 30) {</span>
-<span class="fc" id="L102">                        String message = &quot;Invalid term. Term must be either Fall (10), Spring (20) or Summer (30).&quot;;</span>
-<span class="fc" id="L103">                        LOGGER.severe(message);</span>
-<span class="fc" id="L104">                        throw new IllegalArgumentException(message);</span>
-                } else {
-<span class="fc" id="L106">                        this.term = term;</span>
-                }
-<span class="fc" id="L108">        }</span>
+	/**
+	 * Sets the term for the offering and validates its inputs.
+	 * 
+	 * @param term the name of the term of the offering
+	 */
+	public void setTerm(int term) {
+<span class="fc bfc" id="L100" title="All 6 branches covered.">		if (term != 10 &amp;&amp; term != 20 &amp;&amp; term != 30) {</span>
+<span class="fc" id="L101">			String message = &quot;Invalid term. Term must be either Fall (10), Spring (20) or Summer (30).&quot;;</span>
+<span class="fc" id="L102">			LOGGER.severe(message);</span>
+<span class="fc" id="L103">			throw new IllegalArgumentException(message);</span>
+		} else {
+<span class="fc" id="L105">			this.term = term;</span>
+		}
+<span class="fc" id="L107">	}</span>
 
-        /**
-         * Gets the term for the offering.
-         * 
-         * @return the term
-         */
-        public int getTerm() {
-<span class="fc" id="L116">                return term;</span>
-        }
+	/**
+	 * Gets the term for the offering.
+	 * 
+	 * @return the term
+	 */
+	public int getTerm() {
+<span class="fc" id="L115">		return term;</span>
+	}
 
-        /**
-         * Adds a new section to the the offering.
-         * 
-         * @param section the individual section inside of the lists of sections in the
-         *                offering
-         */
-        public void addSection(Section section) {
-<span class="fc" id="L126">                sections.add(section);</span>
-<span class="fc" id="L127">        }</span>
+	/**
+	 * Adds a new section to the the offering.
+	 * 
+	 * @param section the individual section inside of the lists of sections in the
+	 *                offering
+	 */
+	public void addSection(Section section) {
+<span class="fc" id="L125">		sections.add(section);</span>
+<span class="fc" id="L126">	}</span>
 
-        /**
-         * Gets the full list of sections from the offering.
-         * 
-         * @return all the sections
-         */
-        public List&lt;Section&gt; getAllSections() {
-<span class="fc" id="L135">                return sections;</span>
-        }
+	/**
+	 * Gets the full list of sections from the offering.
+	 * 
+	 * @return all the sections
+	 */
+	public List&lt;Section&gt; getAllSections() {
+<span class="fc" id="L134">		return sections;</span>
+	}
 
-        /**
-         * Removes an existing section to the the offering.
-         * 
-         * @param section the individual section inside of the lists of sections in the
-         *                offering
-         */
-        public void removeSection(Section section) {
-<span class="fc" id="L145">                sections.remove(section);</span>
-<span class="fc" id="L146">        }</span>
+	/**
+	 * Removes an existing section to the the offering.
+	 * 
+	 * @param section the individual section inside of the lists of sections in the
+	 *                offering
+	 */
+	public void removeSection(Section section) {
+<span class="fc" id="L144">		sections.remove(section);</span>
+<span class="fc" id="L145">	}</span>
 
-        /**
-         * Gets the total enrollment of all sections from the offering.
-         * 
-         * @return the total enrolled students
-         */
-        public int getTotalEnrollment() {
-<span class="fc" id="L154">                int totalEnrolled = 0;</span>
-<span class="fc bfc" id="L155" title="All 2 branches covered.">                for (Section s : sections) {</span>
-<span class="fc" id="L156">                        totalEnrolled += s.getCurrentEnrollment();</span>
-<span class="fc" id="L157">                }</span>
-<span class="fc" id="L158">                return totalEnrolled;</span>
-        }
+	/**
+	 * Gets the total enrollment of all sections from the offering.
+	 * 
+	 * @return the total enrolled students
+	 */
+	public int getTotalEnrollment() {
+<span class="fc" id="L153">		int totalEnrolled = 0;</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">		for (Section s : sections) {</span>
+<span class="fc" id="L155">			totalEnrolled += s.getCurrentEnrollment();</span>
+<span class="fc" id="L156">		}</span>
+<span class="fc" id="L157">		return totalEnrolled;</span>
+	}
 
-        /**
-         * Calculates the total capacity of an offering without
-         * double-counting cross-listed sections.
-         *
-         * @return the total capacity of the offering
-         */
-        public int getTotalCapacity() {
-<span class="fc" id="L168">                int totalCapacity = 0;</span>
+	/**
+	 * Calculates the total capacity of an offering without double-counting
+	 * cross-listed sections.
+	 *
+	 * @return the total capacity of the offering
+	 */
+	public int getTotalCapacity() {
+<span class="fc" id="L167">		int totalCapacity = 0;</span>
 
-<span class="fc" id="L170">                Set&lt;String&gt; countedGroups = new HashSet&lt;&gt;();</span>
+<span class="fc" id="L169">		Set&lt;String&gt; countedGroups = new HashSet&lt;&gt;();</span>
 
-<span class="fc bfc" id="L172" title="All 2 branches covered.">                for (Section section : sections) {</span>
-<span class="fc" id="L173">                        String crossList = section.getCrossList();</span>
-                        // Check for if we have a crosslist
-<span class="pc bpc" id="L175" title="1 of 4 branches missed.">                        if (crossList != null &amp;&amp; !crossList.isBlank()) {</span>
-                                // Count the shared capacity only once per group.
-<span class="fc bfc" id="L177" title="All 2 branches covered.">                                if (countedGroups.add(crossList)) {</span>
-<span class="fc" id="L178">                                        int overallCapacity = section.getOverallCapacity();</span>
+<span class="fc bfc" id="L171" title="All 2 branches covered.">		for (Section section : sections) {</span>
+<span class="fc" id="L172">			String crossList = section.getCrossList();</span>
+			// Check for if we have a crosslist
+<span class="pc bpc" id="L174" title="1 of 4 branches missed.">			if (crossList != null &amp;&amp; !crossList.isBlank()) {</span>
+				// Count the shared capacity only once per group.
+<span class="fc bfc" id="L176" title="All 2 branches covered.">				if (countedGroups.add(crossList)) {</span>
+<span class="fc" id="L177">					int overallCapacity = section.getOverallCapacity();</span>
 
-<span class="fc bfc" id="L180" title="All 2 branches covered.">                                        if (overallCapacity &gt; 0) {</span>
-<span class="fc" id="L181">                                                totalCapacity += overallCapacity;</span>
-                                        } else {
-<span class="fc" id="L183">                                                totalCapacity += section.getCapacity();</span>
-                                        }
-<span class="fc" id="L185">                                }</span>
-                        } else {
-                                // Independent sections use their individual capacity.
-<span class="fc" id="L188">                                totalCapacity += section.getCapacity();</span>
-                        }
-<span class="fc" id="L190">                }</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">					if (overallCapacity &gt; 0) {</span>
+<span class="fc" id="L180">						totalCapacity += overallCapacity;</span>
+					} else {
+<span class="fc" id="L182">						totalCapacity += section.getCapacity();</span>
+					}
+<span class="fc" id="L184">				}</span>
+			} else {
+				// Independent sections use their individual capacity.
+<span class="fc" id="L187">				totalCapacity += section.getCapacity();</span>
+			}
+<span class="fc" id="L189">		}</span>
 
-<span class="fc" id="L192">                return totalCapacity;</span>
-        }
+<span class="fc" id="L191">		return totalCapacity;</span>
+	}
 
-        /**
-         * Gets a specific section from the offering based on the CRN of said section.
-         * Logs a warning if the offering is empty or the CRN is not found.
-         * 
-         * @param CRN the course reference number of the section
-         * @return null if the offering is empty or if the search does not find the CRN
-         *         or the section whose CRN matches the one in the parameter.
-         */
-        public Section getSectionsByCRN(String CRN) {
-<span class="fc bfc" id="L204" title="All 2 branches covered.">                if (sections.isEmpty()) {</span>
-<span class="fc" id="L205">                        LOGGER.warning(&quot;This offering has no sections.&quot;);</span>
-<span class="fc" id="L206">                        return null;</span>
-                } else {
-<span class="fc bfc" id="L208" title="All 2 branches covered.">                        for (Section s : sections) {</span>
-<span class="fc bfc" id="L209" title="All 2 branches covered.">                                if (s.getCRN().equals(CRN)) {</span>
-<span class="fc" id="L210">                                        return s;</span>
-                                }
-<span class="fc" id="L212">                        }</span>
-                }
-<span class="fc" id="L214">                LOGGER.warning(&quot;The section with CRN: '&quot; + CRN + &quot;' could not be found.&quot;);</span>
-<span class="fc" id="L215">                return null;</span>
-        }
+	/**
+	 * Gets a specific section from the offering based on the CRN of said section.
+	 * Logs a warning if the offering is empty or the CRN is not found.
+	 * 
+	 * @param CRN the course reference number of the section
+	 * @return null if the offering is empty or if the search does not find the CRN
+	 *         or the section whose CRN matches the one in the parameter.
+	 */
+	public Section getSectionsByCRN(String CRN) {
+<span class="fc bfc" id="L203" title="All 2 branches covered.">		if (sections.isEmpty()) {</span>
+<span class="fc" id="L204">			LOGGER.warning(&quot;This offering has no sections.&quot;);</span>
+<span class="fc" id="L205">			return null;</span>
+		} else {
+<span class="fc bfc" id="L207" title="All 2 branches covered.">			for (Section s : sections) {</span>
+<span class="fc bfc" id="L208" title="All 2 branches covered.">				if (s.getCRN().equals(CRN)) {</span>
+<span class="fc" id="L209">					return s;</span>
+				}
+<span class="fc" id="L211">			}</span>
+		}
+<span class="fc" id="L213">		LOGGER.warning(&quot;The section with CRN: '&quot; + CRN + &quot;' could not be found.&quot;);</span>
+<span class="fc" id="L214">		return null;</span>
+	}
 
-        /**
-         * Gets a the number of sections that are at capacity or above capacity.
-         * 
-         * @return the number of section that were identified as being at capacity of
-         *         above capacity.
-         */
-        public int sectionsAtCapacity() {
-<span class="fc" id="L225">                List&lt;Section&gt; maxedSections = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L226" title="All 2 branches covered.">                for (Section s : sections) {</span>
-<span class="fc bfc" id="L227" title="All 2 branches covered.">                        if (s.getCurrentEnrollment() &gt;= s.getCapacity()) {</span>
-<span class="fc" id="L228">                                maxedSections.add(s);</span>
-                        }
-<span class="fc" id="L230">                }</span>
-<span class="fc" id="L231">                return maxedSections.size();</span>
-        }
+	/**
+	 * Gets a the number of sections that are at capacity or above capacity.
+	 * 
+	 * @return the number of section that were identified as being at capacity of
+	 *         above capacity.
+	 */
+	public int sectionsAtCapacity() {
+<span class="fc" id="L224">		List&lt;Section&gt; maxedSections = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L225" title="All 2 branches covered.">		for (Section s : sections) {</span>
+<span class="fc bfc" id="L226" title="All 2 branches covered.">			if (s.getCurrentEnrollment() &gt;= s.getCapacity()) {</span>
+<span class="fc" id="L227">				maxedSections.add(s);</span>
+			}
+<span class="fc" id="L229">		}</span>
+<span class="fc" id="L230">		return maxedSections.size();</span>
+	}
 
-        /**
-         * Groups a snapshot's lecture sections into one Offering per course, sorted by
-         * course name.
-         *
-         * @param snapshot the snapshot that gets organize by courses
-         * @return courses the course names mapped to the Offering holding their
-         *         sections
-         */
-        public static SortedMap&lt;String, Offering&gt; groupOfferingByCourse(List&lt;Section&gt; snapshot) {
+	/**
+	 * Groups a snapshot's lecture sections into one Offering per course, sorted by
+	 * course name.
+	 *
+	 * @param snapshot the snapshot that gets organize by courses
+	 * @return courses the course names mapped to the Offering holding their
+	 *         sections
+	 */
+	public static SortedMap&lt;String, Offering&gt; groupOfferingByCourse(List&lt;Section&gt; snapshot) {
 
-<span class="fc" id="L244">                SortedMap&lt;String, Offering&gt; courses = new TreeMap&lt;&gt;();</span>
+<span class="fc" id="L243">		SortedMap&lt;String, Offering&gt; courses = new TreeMap&lt;&gt;();</span>
 
-<span class="fc bfc" id="L246" title="All 2 branches covered.">                for (Section s : snapshot) {</span>
-                        // Bypasses Labs and Recitations, only categorizing the Lectures and unlinked
-                        // sections
-<span class="fc bfc" id="L249" title="All 4 branches covered.">                        if (s.isLab() || s.isRecitation()) {</span>
-<span class="fc" id="L250">                                continue;</span>
-                        }
+<span class="fc bfc" id="L245" title="All 2 branches covered.">		for (Section s : snapshot) {</span>
+			// Bypasses Labs and Recitations, only categorizing the Lectures and unlinked
+			// sections
+<span class="fc bfc" id="L248" title="All 4 branches covered.">			if (s.isLab() || s.isRecitation()) {</span>
+<span class="fc" id="L249">				continue;</span>
+			}
 
-<span class="fc" id="L253">                        String courseName = s.getCourseName();</span>
+<span class="fc" id="L252">			String courseName = s.getCourseName();</span>
 
-                        // Looks up the course; if it isn't in the map yet, creates and stores a new
-                        // Offering for it
-<span class="fc" id="L257">                        Offering offering = courses.get(courseName);</span>
-<span class="fc bfc" id="L258" title="All 2 branches covered.">                        if (offering == null) {</span>
-<span class="fc" id="L259">                                offering = new Offering();</span>
-<span class="fc" id="L260">                                courses.put(courseName, offering);</span>
-                        }
+			// Looks up the course; if it isn't in the map yet, creates and stores a new
+			// Offering for it
+<span class="fc" id="L256">			Offering offering = courses.get(courseName);</span>
+<span class="fc bfc" id="L257" title="All 2 branches covered.">			if (offering == null) {</span>
+<span class="fc" id="L258">				offering = new Offering();</span>
+<span class="fc" id="L259">				courses.put(courseName, offering);</span>
+			}
 
-<span class="fc" id="L263">                        offering.addSection(s);</span>
-<span class="fc" id="L264">                }</span>
-<span class="fc" id="L265">                return courses;</span>
-        }
+<span class="fc" id="L262">			offering.addSection(s);</span>
+<span class="fc" id="L263">		}</span>
+<span class="fc" id="L264">		return courses;</span>
+	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
