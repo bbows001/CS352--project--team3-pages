@@ -266,7 +266,7 @@ public class OutputDetailedReport {
 
 <span class="fc" id="L267">		XSSFDrawing drawing = sheet.createDrawingPatriarch();</span>
 
-<span class="fc" id="L269">		XSSFClientAnchor anchor = drawing.createAnchor(0, 0, 0, 0, 4, 1, 15, 20);</span>
+<span class="fc" id="L269">		XSSFClientAnchor anchor = drawing.createAnchor(0, 0, 0, 0, 8, 1, 19, 20);</span>
 
 <span class="fc" id="L271">		XSSFChart chart = drawing.createChart(anchor);</span>
 
@@ -357,20 +357,29 @@ public class OutputDetailedReport {
 		// Configure a straight projected enrollment line.
 <span class="fc" id="L358">		XDDFLineProperties line = new XDDFLineProperties();</span>
 
-<span class="fc" id="L360">		line.setFillProperties(</span>
-		    new XDDFSolidFillProperties(
-<span class="fc" id="L362">		        XDDFColor.from(new byte[] {0, (byte) 128, 0})));</span>
+<span class="fc" id="L360">		line.setFillProperties(new XDDFSolidFillProperties(XDDFColor.from(new byte[] { 0, (byte) 128, 0 })));</span>
 
-<span class="fc" id="L364">		XDDFShapeProperties shape = new XDDFShapeProperties();</span>
+<span class="fc" id="L362">		XDDFShapeProperties shape = new XDDFShapeProperties();</span>
 
-<span class="fc" id="L366">		shape.setLineProperties(line);</span>
+<span class="fc" id="L364">		shape.setLineProperties(line);</span>
 
-<span class="fc" id="L368">		series.setShapeProperties(shape);</span>
-<span class="fc" id="L369">		series.setSmooth(false);</span>
-<span class="fc" id="L370">		series.setMarkerStyle(MarkerStyle.NONE);</span>
+<span class="fc" id="L366">		series.setShapeProperties(shape);</span>
+<span class="fc" id="L367">		series.setSmooth(false);</span>
+<span class="fc" id="L368">		series.setMarkerStyle(MarkerStyle.NONE);</span>
 
-<span class="fc" id="L372">		chart.plot(data);</span>
-<span class="fc" id="L373">	}</span>
+<span class="fc" id="L370">		chart.plot(data);</span>
+
+		// Ensure each chart series has a unique index and order.
+<span class="fc" id="L373">		var scatterChart = chart.getCTChart().getPlotArea().getScatterChartArray(0);</span>
+
+<span class="fc bfc" id="L375" title="All 2 branches covered.">		for (int i = 0; i &lt; scatterChart.sizeOfSerArray(); i++) {</span>
+
+<span class="fc" id="L377">			var chartSeries = scatterChart.getSerArray(i);</span>
+
+<span class="fc" id="L379">			chartSeries.getIdx().setVal(i);</span>
+<span class="fc" id="L380">			chartSeries.getOrder().setVal(i);</span>
+		}
+<span class="fc" id="L382">	}</span>
 
 	/**
 	 * Adds historical enrollment data to an existing course chart.
@@ -384,46 +393,46 @@ public class OutputDetailedReport {
 	public void addHistoricalEnrollmentSeries(Workbook workbook, List&lt;List&lt;Section&gt;&gt; snapshots, List&lt;LocalDate&gt; dates,
 			String courseName, EnrollmentWindow window) {
 
-<span class="fc" id="L387">		XSSFSheet sheet = (XSSFSheet) workbook.getSheet(courseName);</span>
+<span class="fc" id="L396">		XSSFSheet sheet = (XSSFSheet) workbook.getSheet(courseName);</span>
 
-<span class="fc" id="L389">		Row header = sheet.getRow(0);</span>
+<span class="fc" id="L398">		Row header = sheet.getRow(0);</span>
 
-<span class="fc" id="L391">		header.createCell(3).setCellValue(&quot;Historical Normalized Date&quot;);</span>
-<span class="fc" id="L392">		header.createCell(4).setCellValue(&quot;Historical Enrollment&quot;);</span>
+<span class="fc" id="L400">		header.createCell(3).setCellValue(&quot;Historical Normalized Date&quot;);</span>
+<span class="fc" id="L401">		header.createCell(4).setCellValue(&quot;Historical Enrollment&quot;);</span>
 
-<span class="fc bfc" id="L394" title="All 2 branches covered.">		for (int i = 0; i &lt; snapshots.size(); i++) {</span>
+<span class="fc bfc" id="L403" title="All 2 branches covered.">		for (int i = 0; i &lt; snapshots.size(); i++) {</span>
 
-<span class="fc" id="L396">			Row row = sheet.getRow(i + 1);</span>
+<span class="fc" id="L405">			Row row = sheet.getRow(i + 1);</span>
 
-<span class="fc bfc" id="L398" title="All 2 branches covered.">			if (row == null) {</span>
-<span class="fc" id="L399">				row = sheet.createRow(i + 1);</span>
+<span class="fc bfc" id="L407" title="All 2 branches covered.">			if (row == null) {</span>
+<span class="fc" id="L408">				row = sheet.createRow(i + 1);</span>
 			}
 
-<span class="fc" id="L402">			double normalizedDate = window.getNormalizedEnrollmentDate(dates.get(i));</span>
+<span class="fc" id="L411">			double normalizedDate = window.getNormalizedEnrollmentDate(dates.get(i));</span>
 
-<span class="fc" id="L404">			int enrollment = calculateSnapshotEnrollment(snapshots.get(i), courseName);</span>
+<span class="fc" id="L413">			int enrollment = calculateSnapshotEnrollment(snapshots.get(i), courseName);</span>
 
-<span class="fc" id="L406">			row.createCell(3).setCellValue(normalizedDate);</span>
-<span class="fc" id="L407">			row.createCell(4).setCellValue(enrollment);</span>
+<span class="fc" id="L415">			row.createCell(3).setCellValue(normalizedDate);</span>
+<span class="fc" id="L416">			row.createCell(4).setCellValue(enrollment);</span>
 		}
 
-<span class="fc" id="L410">		XSSFChart chart = sheet.getDrawingPatriarch().getCharts().get(0);</span>
+<span class="fc" id="L419">		XSSFChart chart = sheet.getDrawingPatriarch().getCharts().get(0);</span>
 
-<span class="fc" id="L412">		XDDFNumericalDataSource&lt;Double&gt; historicalDates = XDDFDataSourcesFactory.fromNumericCellRange(sheet,</span>
-<span class="fc" id="L413">				new CellRangeAddress(1, snapshots.size(), 3, 3));</span>
+<span class="fc" id="L421">		XDDFNumericalDataSource&lt;Double&gt; historicalDates = XDDFDataSourcesFactory.fromNumericCellRange(sheet,</span>
+<span class="fc" id="L422">				new CellRangeAddress(1, snapshots.size(), 3, 3));</span>
 
-<span class="fc" id="L415">		XDDFNumericalDataSource&lt;Double&gt; historicalEnrollments = XDDFDataSourcesFactory.fromNumericCellRange(sheet,</span>
-<span class="fc" id="L416">				new CellRangeAddress(1, snapshots.size(), 4, 4));</span>
+<span class="fc" id="L424">		XDDFNumericalDataSource&lt;Double&gt; historicalEnrollments = XDDFDataSourcesFactory.fromNumericCellRange(sheet,</span>
+<span class="fc" id="L425">				new CellRangeAddress(1, snapshots.size(), 4, 4));</span>
 
-<span class="fc" id="L418">		XDDFScatterChartData data = (XDDFScatterChartData) chart.getChartSeries().get(0);</span>
+<span class="fc" id="L427">		XDDFScatterChartData data = (XDDFScatterChartData) chart.getChartSeries().get(0);</span>
 
-<span class="fc" id="L420">		XDDFScatterChartData.Series series = (XDDFScatterChartData.Series) data.addSeries(historicalDates,</span>
+<span class="fc" id="L429">		XDDFScatterChartData.Series series = (XDDFScatterChartData.Series) data.addSeries(historicalDates,</span>
 				historicalEnrollments);
 
-<span class="fc" id="L423">		series.setTitle(&quot;Historical Enrollment&quot;, null);</span>
+<span class="fc" id="L432">		series.setTitle(&quot;Historical Enrollment&quot;, null);</span>
 
-<span class="fc" id="L425">		chart.plot(data);</span>
-<span class="fc" id="L426">	}</span>
+<span class="fc" id="L434">		chart.plot(data);</span>
+<span class="fc" id="L435">	}</span>
 
 	/**
 	 * Create course worksheets from enrollment snapshotdata automatically.
@@ -434,18 +443,18 @@ public class OutputDetailedReport {
 	 */
 
 	public void addCourseEnrollmentHistory(Workbook workbook, List&lt;List&lt;Section&gt;&gt; snapshots, List&lt;LocalDate&gt; dates) {
-<span class="fc" id="L437">		Set&lt;String&gt; courses = new TreeSet&lt;&gt;();</span>
-<span class="fc bfc" id="L438" title="All 2 branches covered.">		for (List&lt;Section&gt; snapshot : snapshots) {</span>
-<span class="fc bfc" id="L439" title="All 2 branches covered.">			for (Section section : snapshot) {</span>
-<span class="fc bfc" id="L440" title="All 4 branches covered.">				if (!section.hasLink() || section.isLecture()) {</span>
-<span class="fc" id="L441">					courses.add(section.getCourseName());</span>
+<span class="fc" id="L446">		Set&lt;String&gt; courses = new TreeSet&lt;&gt;();</span>
+<span class="fc bfc" id="L447" title="All 2 branches covered.">		for (List&lt;Section&gt; snapshot : snapshots) {</span>
+<span class="fc bfc" id="L448" title="All 2 branches covered.">			for (Section section : snapshot) {</span>
+<span class="fc bfc" id="L449" title="All 4 branches covered.">				if (!section.hasLink() || section.isLecture()) {</span>
+<span class="fc" id="L450">					courses.add(section.getCourseName());</span>
 				}
-<span class="fc" id="L443">			}</span>
-<span class="fc" id="L444">		}</span>
+<span class="fc" id="L452">			}</span>
+<span class="fc" id="L453">		}</span>
 
-<span class="fc bfc" id="L446" title="All 2 branches covered.">		for (String courseName : courses) {</span>
-<span class="fc" id="L447">			createCourseEnrollmentHistory(workbook, snapshots, dates, courseName);</span>
-<span class="fc" id="L448">		}</span>
-<span class="fc" id="L449">	}</span>
+<span class="fc bfc" id="L455" title="All 2 branches covered.">		for (String courseName : courses) {</span>
+<span class="fc" id="L456">			createCourseEnrollmentHistory(workbook, snapshots, dates, courseName);</span>
+<span class="fc" id="L457">		}</span>
+<span class="fc" id="L458">	}</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
