@@ -70,6 +70,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#addSectionEnrollmentHistory(org.apache.poi.ss.usermodel.Workbook,java.util.List)" tabindex="0">addSectionEnrollmentHistory(Workbook, List)</a></li>
 <li><a href="#createCourseWorksheet(org.apache.poi.ss.usermodel.Workbook,java.lang.String)" tabindex="0">createCourseWorksheet(Workbook, String)</a></li>
 <li><a href="#createCourseEnrollmentHistory(org.apache.poi.ss.usermodel.Workbook,java.util.List,java.util.List,java.lang.String)" tabindex="0">createCourseEnrollmentHistory(Workbook, List, List, String)</a></li>
+<li><a href="#createCourseEnrollmentHistory(org.apache.poi.ss.usermodel.Workbook,java.util.List,java.util.List,java.lang.String,edu.odu.cs.cs350.EnrollmentWindow)" tabindex="0">createCourseEnrollmentHistory(Workbook, List, List, String, EnrollmentWindow)</a></li>
+<li><a href="#createCurrentEnrollmentChart(org.apache.poi.ss.usermodel.Workbook,java.lang.String)" tabindex="0">createCurrentEnrollmentChart(Workbook, String)</a></li>
 <li><a href="#addCourseEnrollmentHistory(org.apache.poi.ss.usermodel.Workbook,java.util.List,java.util.List)" tabindex="0">addCourseEnrollmentHistory(Workbook, List, List)</a></li>
 </ol>
 </li>
@@ -162,10 +164,25 @@ loadScripts(document, 'script');</script>
 <div class="block">Create course enrollment history for a single course.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createCourseWorksheet(org.apache.poi.ss.usermodel.Workbook,java.lang.String)" class="member-name-link">createCourseWorksheet</a><wbr>(org.apache.poi.ss.usermodel.Workbook&nbsp;workbook,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createCourseEnrollmentHistory(org.apache.poi.ss.usermodel.Workbook,java.util.List,java.util.List,java.lang.String,edu.odu.cs.cs350.EnrollmentWindow)" class="member-name-link">createCourseEnrollmentHistory</a><wbr>(org.apache.poi.ss.usermodel.Workbook&nbsp;workbook,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Section.html" title="class in edu.odu.cs.cs350">Section</a>&gt;&gt;&nbsp;snapshots,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&gt;&nbsp;dates,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;courseName,
+ <a href="EnrollmentWindow.html" title="class in edu.odu.cs.cs350">EnrollmentWindow</a>&nbsp;window)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Creates course enrollment history with normalized enrollment dates.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createCourseWorksheet(org.apache.poi.ss.usermodel.Workbook,java.lang.String)" class="member-name-link">createCourseWorksheet</a><wbr>(org.apache.poi.ss.usermodel.Workbook&nbsp;workbook,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;courseName)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Create a worksheet for individual course if there is not one.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createCurrentEnrollmentChart(org.apache.poi.ss.usermodel.Workbook,java.lang.String)" class="member-name-link">createCurrentEnrollmentChart</a><wbr>(org.apache.poi.ss.usermodel.Workbook&nbsp;workbook,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;courseName)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Create a worksheet for individual course if there is not one.</div>
+<div class="block">Creates a scatter chart showing current course enrollment.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.apache.poi.ss.usermodel.Workbook</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createWorkbook()" class="member-name-link">createWorkbook</a>()</code></div>
@@ -338,6 +355,42 @@ loadScripts(document, 'script');</script>
 <dd><code>workbook</code> - the Excel workbook</dd>
 <dd><code>snapshots</code> - the enrollment snapshots</dd>
 <dd><code>dates</code> - the snapshot dates</dd>
+<dd><code>courseName</code> - the name of the course</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="createCourseEnrollmentHistory(org.apache.poi.ss.usermodel.Workbook,java.util.List,java.util.List,java.lang.String,edu.odu.cs.cs350.EnrollmentWindow)">
+<h3>createCourseEnrollmentHistory</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">createCourseEnrollmentHistory</span><wbr><span class="parameters">(org.apache.poi.ss.usermodel.Workbook&nbsp;workbook,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Section.html" title="class in edu.odu.cs.cs350">Section</a>&gt;&gt;&nbsp;snapshots,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&gt;&nbsp;dates,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;courseName,
+ <a href="EnrollmentWindow.html" title="class in edu.odu.cs.cs350">EnrollmentWindow</a>&nbsp;window)</span></div>
+<div class="block">Creates course enrollment history with normalized enrollment dates.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>workbook</code> - Excel workbook</dd>
+<dd><code>snapshots</code> - enrollment snapshots</dd>
+<dd><code>dates</code> - snapshot dates</dd>
+<dd><code>courseName</code> - name of the course</dd>
+<dd><code>window</code> - semester enrollment window</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="createCurrentEnrollmentChart(org.apache.poi.ss.usermodel.Workbook,java.lang.String)">
+<h3>createCurrentEnrollmentChart</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">createCurrentEnrollmentChart</span><wbr><span class="parameters">(org.apache.poi.ss.usermodel.Workbook&nbsp;workbook,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;courseName)</span></div>
+<div class="block">Creates a scatter chart showing current course enrollment.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>workbook</code> - the Excel workbook</dd>
 <dd><code>courseName</code> - the name of the course</dd>
 </dl>
 </div>
